@@ -1,13 +1,17 @@
 {
   "name": "personal-site",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:portable": "tsc -b && node scripts/build-portable.mjs",
+    "preview:portable": "node scripts/serve.mjs",
+    "typecheck": "tsc -b",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "react": "^19.2.8",
