@@ -18,11 +18,53 @@ Checked December 18, 2026.
   Escape closing, and navigation between home and detail pages.
 - No browser console errors or warnings during the review.
 
+## Reading list update
+
+- The reading page loads `books.json` at runtime, including on the portable build.
+- JSON validation covers required fields, empty names/authors, years, and status.
+- Fixture checks cover current books first, descending year groups, order within
+  a year, singular/plural counts, escaped content, and both empty states.
+- HTTP checks include the JSON content type and source/build data equality.
+- Temporary books from the supplied screenshot were used to verify equal row
+  heights (23.75px), 14px gaps, and identical author right edges on desktop.
+  Phone layouts at 318px and 390px wrapped long titles and authors without
+  horizontal overflow. The final JSON is empty, as requested.
+- Existing content checks now validate the rendered current work bullets and
+  email rather than asserting text that was changed during content editing.
+
 ## Scope
+
+The SVG background has been retired and replaced by a Three.js scene. Geometry
+checks cover a shared centerline, constant-speed motion, carriage alignment,
+finite terrain heights, and camera clearance. Tunnel checks additionally cover
+roof clearance, matching terrain/track coordinates, two complete animation loops,
+continuous portal crossings, and recycling only while every carriage is hidden.
+Desktop and mobile browser review
+covered the lighting buttons, motion/pause, modal close, focus restoration, and
+the portable renderer. The 22° page framing brings the bridge into the gutters;
+the expanded viewer keeps its 44° composition. The 950ms camera transition was
+also checked with the train paused; opening/closing preserves its position.
+Daylight review caught a cliff obscuring the exit; the final excavated approach
+was reviewed with the train entering the tunnel. The full rendering and reference
+research is documented in `SCENE.md`.
+
+The Spotify/Steam update adds two pages and replaces the Blog/Blogroll navigation
+and search entries. API tests use mocked responses; no real account was authorized
+or synced without credentials. The provided public profiles are linked. Seven API
+tests cover all Spotify periods, account matching, field projection, Steam totals
+and ordering, private versus empty data, malformed responses, rotated-token
+preservation, and sanitized errors.
+Rendered checks cover 18 page/template variants and both new snapshot schemas.
+GitHub workflows are opt-in and have not been run or deployed in this session.
+Both new pages were reviewed at desktop and mobile widths using temporary
+fixtures. The Spotify period controls updated rankings correctly; long titles,
+artist names, metric values, and navigation stayed within the viewport. The final
+public snapshots contain no test data. YAML syntax and private-file ignore rules
+were checked locally. Real OAuth and API calls remain untested without credentials.
 
 The reference's actual styles and font assets were accessible in this session.
 The light palette was checked against its CSS; screenshots were reviewed in dark
-mode. The reference illustration is replaced by solid backdrop colors. The
+mode. The reference illustration is replaced by the original 3D scene. The
 existing photo and personal-copy placeholders remain marked.
 
 The final `dist/` output uses the standard Vite production build.

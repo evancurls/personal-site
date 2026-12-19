@@ -37,7 +37,7 @@ function bundle(file) {
   seen.set(file, id)
   modules.push('')
   let code = extname(file) === '.css' ? '' : readFileSync(file, 'utf8')
-  if (/\.tsx?$/.test(file)) {
+  if (/\.(?:tsx?|m?js)$/.test(file)) {
     code = ts.transpileModule(code, { fileName: file, compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText
   }
   code = code.replaceAll('process.env.NODE_ENV', '"production"')
@@ -51,7 +51,7 @@ rmSync(output, { recursive: true, force: true })
 mkdirSync(join(output, 'assets'), { recursive: true })
 cpSync(join(root, 'public'), output, { recursive: true })
 writeFileSync(join(output, 'assets/app.js'), `/* Production React; licenses: third-party-licenses.txt */\n(() => {\nconst modules = {${modules.join(',\n')}};\nconst cache = {};\nfunction __require(id) { if (cache[id]) return cache[id].exports; const module = cache[id] = {exports:{}}; modules[id](module, module.exports); return module.exports; }\n__require(${entry});\n})();`)
-writeFileSync(join(output, 'assets/style.css'), ['src/index.css', 'src/App.css'].map((path) => readFileSync(join(root, path), 'utf8')).join('\n').replaceAll('url("/fonts/', 'url("../fonts/'))
+writeFileSync(join(output, 'assets/style.css'), ['src/index.css', 'src/App.css', 'src/scene/scene.css'].map((path) => readFileSync(join(root, path), 'utf8')).join('\n').replaceAll('url("/fonts/', 'url("../fonts/'))
 const html = readFileSync(join(root, 'index.html'), 'utf8').replace('<script type="module" src="/src/main.tsx"></script>', '<link rel="stylesheet" href="./assets/style.css" />\n    <script defer src="./assets/app.js"></script>')
 writeFileSync(join(output, 'index.html'), html)
 writeFileSync(join(output, 'third-party-licenses.txt'), ['react', 'react-dom', 'scheduler'].map((pkg) => `${pkg}\n\n${readFileSync(join(dirname(resolver.resolve(`${pkg}/package.json`)), 'LICENSE'), 'utf8')}`).join('\n\n'))

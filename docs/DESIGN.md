@@ -41,8 +41,9 @@ masthead, 32px page headings, and a reading measure up to 680px.
 
 Your existing content, routes, resume, placeholders, and templates are preserved.
 The reference author's portrait, text, branding, and illustrated scenery are
-not bundled. The side gutters use its solid backdrop colors instead of its
-illustration, so this is not an identical reproduction of its artwork.
+not bundled. The side gutters now show an original Three.js alpine railway
+scene with a shared perspective camera, shadows, fog, and film grain. See
+`SCENE.md` for rendering research, references, and editable source locations.
 
 ## Verification
 

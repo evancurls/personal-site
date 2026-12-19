@@ -1,0 +1,27 @@
+[
+    {
+        "bookName": "The Secret History",
+        "bookAuthor": "Donna Tartt",
+        "yearReading": "currently reading"
+    },
+    {
+        "bookName": "Piranesi",
+        "bookAuthor": "Susanna Clarke",
+        "yearReading": "2026"
+    },
+    {
+        "bookName": "Jonathan Strange & Mr Norrell",
+        "bookAuthor": "Susanna Clarke",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "Babel",
+        "bookAuthor": "R. F. Kuang",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "The Sword of Kaigen",
+        "bookAuthor": "M. L. Wang",
+        "yearReading": "2026"
+    }
+]

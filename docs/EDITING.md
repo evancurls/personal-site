@@ -14,7 +14,7 @@ npm run dev
 Requires Node.js 22.12+ (Node 24 recommended). Open the URL printed by Vite.
 
 To use the already-built site, serve `dist/` with any static web server, or run
-`npm run preview:portable`. The portable build can also open directly from disk.
+`npm run preview:portable`. The reading page needs HTTP to load its JSON file.
 There are no external font, script, or image requests.
 The resume is bundled at `public/resume.pdf` and copied into the build.
 
@@ -25,8 +25,13 @@ The resume is bundled at `public/resume.pdf` and copied into the build.
 | Name, tagline, photo, email, social links, PDF path | `src/content/profile.ts` |
 | All four jobs, education, publications, skills | `src/content/profile.ts` |
 | Projects and the homepage featured list | `src/content/projects.ts` |
-| Blog posts | `src/content/writing.ts` |
-| Reading, blogroll, interests, tools, additional personal pages | `src/content/pages.ts` |
+| Archived writing | `src/content/writing.ts` |
+| Spotify and Steam account setup and refresh | `docs/STATS.md` |
+| Spotify and Steam public snapshots | `public/stats/spotify.json`, `public/stats/steam.json` |
+| Books (name, author, reading year/status) | `public/books.json` |
+| Reading page title and introduction | `src/content/books.ts` |
+| Reading page layout | `src/pages/Reading.tsx` |
+| Interests, tools, additional personal pages | `src/content/pages.ts` |
 | Copyable article, project, and personal-page objects | `src/templates/examples.ts` |
 | Article layout | `src/templates/ArticleTemplate.tsx` |
 | Project layout | `src/templates/ProjectTemplate.tsx` |
@@ -34,11 +39,18 @@ The resume is bundled at `public/resume.pdf` and copied into the build.
 | Homepage wording and section order | `src/pages/LandingPage.tsx` |
 | Font, colors, base sizes, content width | `src/index.css` |
 | Spacing, navigation, mobile layout, search dialog | `src/App.css` |
+| Layered landscape, lighting studies, moving train | `docs/SCENE.md`, `src/scene/` |
 | Browser title, description, favicon | `index.html`, `public/favicon.svg` |
 
 Open `#/templates` on the site to see all three rendered examples.
 
-## Add a blog post
+## Archived writing
+
+Spotify and Steam now replace Blog and Blogroll. Their setup is documented in
+`docs/STATS.md`. Old writing remains at `#/writing` and its existing detail URLs,
+so you can keep or reuse the article templates without losing content.
+
+To add a post to the archived writing index:
 
 1. Copy `articleExample` from `src/templates/examples.ts` into the `articles`
    array in `src/content/writing.ts`.
@@ -47,7 +59,7 @@ Open `#/templates` on the site to see all three rendered examples.
    `bullets`, or both. Plain text is automatically escaped; do not put HTML in it.
 4. Keep `placeholder: true` until the content is yours. When ready, change it to
    `false` and optionally set `date: '2026-12-18'` using the actual publication date.
-5. The post appears in the blog index and search, with a working route at
+5. The post appears in the archived writing index, with a working route at
    `#/blog/learning-swiftui`. No route registration is required.
 
 The blog introduction is currently labeled as a placeholder. When you have
@@ -71,6 +83,43 @@ links: [
 
 No guessed project URLs are included. Each resume project has an explicitly
 marked “A closer look” placeholder for future screenshots and longer notes.
+
+## Add or update books
+
+Edit `public/books.json`. The list starts empty (`[]`). Each book has exactly
+three fields:
+
+```json
+[
+  {
+    "bookName": "The book you are reading",
+    "bookAuthor": "Author name",
+    "yearReading": "currently reading"
+  },
+  {
+    "bookName": "A book you finished",
+    "bookAuthor": "Another author",
+    "yearReading": 2026
+  }
+]
+```
+
+Use `"currently reading"` to put a book in the first section. Use a four-digit
+year (a number or quoted string) for finished books. Years appear newest first;
+books within each section keep their order in the JSON. Author names appear in
+muted italics, aligned to the right, with dotted leaders between title and author.
+
+Use double quotes and commas between entries; JSON does not allow comments or
+trailing commas. Keep the file as `[]` for an empty list. `npm run verify` checks
+the JSON format and reading-year values.
+
+The page fetches the JSON when opened, so saving the file and refreshing the
+reading page is enough in development. Build normally for deployment: the file
+is copied to `dist/books.json`. You can also edit that deployed file directly and
+refresh without rebuilding JavaScript. Keep `public/books.json` in sync before
+the next build, which replaces `dist/`. Since the page fetches JSON, serve the
+site over HTTP using either preview command rather than opening it from disk.
+The existing `#/reading` route works, and `#/books` is an alias.
 
 ## Add a personal page
 

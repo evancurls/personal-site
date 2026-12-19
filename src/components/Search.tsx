@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { projects } from '../content/projects'
-import { articles } from '../content/writing'
 import { simplePages } from '../content/pages'
+import { readingPage } from '../content/books'
 
 const searchablePages = [
   { title: 'Home', path: '/', description: 'About Evan Inrig' },
   { title: 'Experience', path: '/experience', description: 'Work, education, publications, skills, and resume' },
   { title: 'Projects', path: '/projects', description: 'Selected software and data projects' },
-  { title: 'Blog', path: '/blog', description: 'Writing and notes' },
+  { title: 'Spotify', path: '/spotify', description: 'Music, top artists, top tracks, and recent listening' },
+  { title: 'Steam', path: '/steam', description: 'Games, library, playtime, and recent activity' },
+  { title: readingPage.title, path: '/reading', description: readingPage.description },
   ...projects.map((p) => ({ title: p.title, path: `/projects/${p.slug}`, description: p.summary })),
-  ...articles.map((p) => ({ title: p.title, path: `/blog/${p.slug}`, description: p.description })),
   ...simplePages.map((p) => ({ title: p.title, path: `/${p.slug}`, description: p.description })),
   { title: 'Page templates', path: '/templates', description: 'Editable article, project, and simple page samples' },
 ]

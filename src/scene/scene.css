@@ -1,0 +1,33 @@
+.scene-experience { position: relative; isolation: isolate; min-height: 100vh; }
+.landscape-backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #293c53; pointer-events: none; }
+.landscape-backdrop > canvas { display: block; width: 100%; height: 100%; }
+.landscape-status { position: absolute; top: 24px; left: 24px; right: 24px; text-align: center; color: #d8d7d0; font-size: 13px; }
+.scene-experience > .site-shell { position: relative; }
+.landscape-open { position: fixed; bottom: 18px; right: 18px; z-index: 2; border: 1px solid var(--color-rule); background: var(--color-paper); color: var(--color-muted); padding: 7px 12px; font: 11px/1.5 Merriweather, Georgia, serif; box-shadow: 0 3px 18px rgb(0 0 0 / 10%); }
+.landscape-open > span { font-size: 17px; margin-right: 5px; vertical-align: -1px; }
+.landscape-open:hover { color: var(--color-heading); }
+.scene-experience.is-viewing > .site-shell, .scene-experience.is-viewing > .landscape-open { visibility: hidden; }
+.landscape-dialog { position: fixed; inset: 0; max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: #d8d7d0; overflow: hidden; }
+.landscape-dialog::backdrop { background: transparent; }
+body:has(.landscape-dialog[open]) { overflow: hidden; }
+.landscape-controls { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); display: grid; grid-template-columns: 1fr auto; gap: 16px 30px; width: min(680px, calc(100% - 40px)); padding: 20px 24px; border: 1px solid rgb(222 219 209 / 20%); background: rgb(17 24 31 / 90%); box-shadow: 0 8px 36px rgb(0 0 0 / 12%); backdrop-filter: blur(8px); }
+.landscape-caption h2 { font-size: 17px; line-height: 1.4; font-weight: 400; color: #e8e5dd; margin: 0 0 3px; }
+.landscape-caption p { color: #b2b5b5; font-size: 11px; font-style: italic; line-height: 1.6; margin: 0; }
+.landscape-light-picker { display: flex; align-items: center; gap: 20px; }
+.landscape-controls button { font: 12px/1.6 Merriweather, Georgia, serif; color: #b2b5b5; border: 0; border-bottom: 1px solid transparent; background: none; border-radius: 0; padding: 3px 0; }
+.landscape-controls button:hover { color: #fff0ce; }
+.landscape-controls button[aria-pressed='true'] { color: #f2dec0; border-bottom-color: #bca47e; }
+.landscape-actions { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgb(222 219 209 / 16%); }
+.landscape-controls .landscape-close { color: #d6d6ce; }
+.landscape-close > span { margin-left: 5px; }
+.landscape-controls button:focus-visible { outline: 1px solid #e6d3aa; outline-offset: 5px; }
+@media (max-width: 768px) {
+  .landscape-controls { bottom: 20px; }
+}
+@media (max-width: 540px) {
+  .landscape-controls { grid-template-columns: 1fr; gap: 14px; padding: 18px 20px; bottom: 16px; }
+  .landscape-light-picker { justify-content: space-between; gap: 16px; }
+  .landscape-controls button { font-size: 11px; }
+  .landscape-open { bottom: 12px; right: 12px; font-size: 10px; }
+}
+@media print { .landscape-backdrop, .landscape-open, .landscape-dialog { display: none; } }

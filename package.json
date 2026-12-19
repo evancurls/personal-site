@@ -11,11 +11,15 @@
     "build:portable": "tsc -b && node scripts/build-portable.mjs",
     "preview:portable": "node scripts/serve.mjs",
     "typecheck": "tsc -b",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "stats:connect:spotify": "node scripts/connect-spotify.mjs",
+    "stats:sync": "node scripts/sync-stats.mjs",
+    "stats:test": "node --test scripts/stats.test.mjs"
   },
   "dependencies": {
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "three": "^0.184.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -24,6 +28,7 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@types/react-router-dom": "^5.3.3",
+    "@types/three": "^0.184.0",
     "@vitejs/plugin-react": "^6.0.4",
     "eslint": "^10.8.0",
     "eslint-plugin-react-hooks": "^7.1.1",

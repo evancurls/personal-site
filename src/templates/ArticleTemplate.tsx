@@ -6,7 +6,7 @@ import { ContentSections, PageHeading } from '../components/Content'
 export default function ArticleTemplate({ article }: { article: Article }) {
   return (
     <article>
-      <p className="back-link"><a href="#/blog">← All writing</a></p>
+      <p className="back-link"><a href="#/writing">← All writing</a></p>
       <PageHeading title={article.title} description={article.description} placeholder={article.placeholder}>
         {article.date && <p className="meta"><time dateTime={article.date}>{new Date(`${article.date}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</time></p>}
       </PageHeading>

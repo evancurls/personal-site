@@ -26,8 +26,8 @@ export const projects: Project[] = [
     summary: 'An AI-powered analytics platform with a video library, ball trajectory visualizations, and real-time player tracking.',
     technologies: ['React', 'Vite', 'PostgreSQL'],
     bullets: [
-      'Led a team of 3 in building an AI-powered analytics platform, coordinating full-stack architecture from schema to frontend; deployed after the event with videos ready for live demonstration.',
-      'Engineered the React/Vite frontend and PostgreSQL database, delivering a video library with filtering, upload, and ball trajectory visualizations with real-time player tracking.',
+      'Led a three-person team through an under-five-day build that delivered four requested features and placed second at the Waves Innovation Summit.',
+      'Built the React web application and video-presentation workflow for uploads, frame-extraction integration, and annotation overlays.',
     ],
     sections: [
       { heading: 'A closer look', paragraphs: ['Add a demo, architecture notes, and reflections on leading the team.'], placeholder: true },

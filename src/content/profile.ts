@@ -1,12 +1,12 @@
 /** Resume facts live here. Keep titles, dates, and bullets in sync with the PDF. */
 export const profile = {
   name: 'Evan Inrig',
-  tagline: 'Computer science & data science.',
-  email: 'inrig003@gmail.com',
+  tagline: 'Masters CS at USC.',
+  email: 'evaninrig@gmail.com',
   github: 'https://github.com/evancurls',
   linkedin: 'https://www.linkedin.com/in/evaninrig',
   // Add a file under public/ and set this to './your-photo.jpg' when ready.
-  photo: null as string | null,
+  photo: './profile.jpg',
   photoAlt: 'Portrait of Evan Inrig',
   resumeFile: './resume.pdf',
   copyrightStart: 2026,
@@ -18,9 +18,8 @@ export const experience = [
     organization: 'StatsPerform',
     dates: 'June 2025 - August 2026',
     bullets: [
-      'Built player and team mappings across two large-scale sport databases using shared keys for cross-system communication.',
-      'Entered and validated live roster data over play-by-play feeds, ensured data integrity was accurate before reaching clients.',
-      'Reduced support tickets to a single case over the course of the internship through rigorous quality checks.',
+      'Entered 120+ college-basketball rosters covering 1,500+ player records and established or refined 12+ college-football rosters covering 1,200+ player records.',
+      'Created 250+ of 300-500 reviewed mappings and reconciled daily MLB feeds for 1+ month, directly correcting 200+ production-data discrepancies without an error-driven client ticket.',
     ],
   },
   {
@@ -28,9 +27,8 @@ export const experience = [
     organization: 'Pepperdine University',
     dates: 'March 2025 - May 2026',
     bullets: [
-      'Contributed to Slopes, a teaching tool and iOS app published to the App Store.',
-      'Spearheaded a new integration of UIKit and SwiftUI, enhancing app performance and user satisfaction by over 30%.',
-      'Refactored cross-functional architecture to SwiftUI via Git, enabling future feature expansion and improved maintainability.',
+      'Authored 1,000+ lines of Swift across four shipped screens, using SwiftUI representable wrappers to integrate interactive graphs, animations, user input, and persistent settings with legacy UIKit/Objective-C components.',
+      'Resolved four major and approximately six smaller iOS 26 Liquid Glass regressions; verified fixes with simulator and interaction testing, crash monitoring, and a production-build check.',
     ],
   },
   {
@@ -46,8 +44,8 @@ export const experience = [
     organization: 'Pepperdine University',
     dates: 'August 2024 - March 2025',
     bullets: [
-      'Built and maintained data validation pipelines in Microsoft SQL Server across an organization-wide database: dozens of tables, thousands of columns, and the full historical student record.',
-      'Restructured data visualizations in Power BI across school reports, managing sophisticated datasets with clean, integrated visuals.',
+      'Built three production Power BI reports with 18+ pages using SQL joins, temporary tables, subqueries, aggregations, and PowerQuery, helping phase out 5-8 outdated reports.',
+      'Reformatted 10+ reports for accessible navigation and presented at three meetings; identified, corrected, and validated source logic before inaccurate admissions metrics reached production.',
     ],
   },
 ]
@@ -77,8 +75,7 @@ export const publications = [
 export const skills = [
   { label: 'Programming Languages', value: 'Python, Java, Swift, C++, JavaScript' },
   { label: 'Software Engineering', value: 'Data Structures & Algorithms, Object-Oriented Design, Version Control' },
-  { label: 'Tools & Frameworks', value: 'Git, SwiftUI, UIKit, Pandas, NumPy, Docker (basic), Linux, Bash, React, Node, RESTful API' },
+  { label: 'Tools & Frameworks', value: 'Git, SwiftUI, UIKit, Pandas, NumPy, PyTorch, React, Node, RESTful API' },
   { label: 'Data(bases) & ML', value: 'SQL (Microsoft SQL Server), PyTorch, scikit-learn, OpenCV, YOLO, U-Net, PostgreSQL' },
-  { label: 'Cloud', value: 'AWS Certified Cloud Practitioner (In Progress, Expected Winter 2026)' },
   { label: 'Visualization and BI', value: 'Power BI' },
 ]

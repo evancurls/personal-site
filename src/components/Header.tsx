@@ -11,7 +11,7 @@ export default function Header({ path }: { path: string }) {
       <a className="site-name" href="#/"><ProfileName /></a>
       <nav aria-label="Main navigation" className="inline-nav">
         {[
-          ['/', 'Home'], ['/projects', 'Projects'], ['/experience', 'Experience'], ['/blog', 'Blog'],
+          ['/', 'Home'], ['/projects', 'Projects'], ['/experience', 'Experience'], ['/reading', 'Reading'], ['/spotify', 'Spotify'], ['/steam', 'Steam'],
         ].map(([href, label]) => (
           <a key={href} href={`#${href}`} aria-current={path === href || (href !== '/' && path.startsWith(`${href}/`)) ? 'page' : undefined}>{label}</a>
         ))}

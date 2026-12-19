@@ -24,4 +24,7 @@ dist-ssr
 *.sw?
 
 .env
+.env.stats.example
 .env.example
+.spotify-token.local.json
+public/stats/*.tmp

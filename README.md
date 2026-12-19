@@ -23,6 +23,23 @@ Content lives in `src/content/`. The four jobs retain the resume’s original
 titles, dates, and bullets. Other personal content is visibly marked as placeholder.
 The supplied resume is available at `public/resume.pdf`.
 
+The reading list starts empty. Add books to `public/books.json` using exactly
+`bookName`, `bookAuthor`, and `yearReading` (a year or `"currently reading"`).
+The page groups books automatically and loads the file on refresh. See the
+[book editing instructions](docs/EDITING.md#add-or-update-books) for an example.
+
+Spotify and Steam replace Blog and Blogroll in navigation. They show listening
+rankings, recent tracks, game-library stats, and playtime from private API syncs
+to public JSON snapshots. The supplied account profiles are linked; live data
+needs your credentials and Spotify authorization. Start with
+**[docs/STATS.md](docs/STATS.md)** for connection commands and optional six-hour
+refreshes on GitHub Pages or Vercel. API credentials stay outside the browser.
+
+The background is a Three.js alpine landscape with a curved masonry viaduct,
+moving train, perspective, shadows, atmosphere, and film grain. Select **View the
+landscape** to review noon, sunset, and midnight lighting. See
+[docs/SCENE.md](docs/SCENE.md) for rendering research and scene sources.
+
 ## Build
 
 ```sh
@@ -43,7 +60,7 @@ and limitations. `npm run preview:portable` serves either build with Node.
 Styled to match [Ben Congdon’s site](https://benjamincongdon.me/), using its verified
 Merriweather fonts, light/dark palette, homepage grid, spacing, and link treatments.
 Fonts are hosted locally with their license. Your content and placeholders are
-preserved; the side gutters use solid colors in place of the reference artwork.
+preserved; the side gutters show an original 3D alpine railway scene.
 See **[docs/DESIGN.md](docs/DESIGN.md)**. Theme values live in `src/index.css`.
 
 Validation details and environment limits are recorded in [docs/VALIDATION.md](docs/VALIDATION.md).
