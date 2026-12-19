@@ -30,3 +30,4 @@ dist-ssr
 .env.example
 .spotify-token.local.json
 public/stats/*.tmp
+.vercel/

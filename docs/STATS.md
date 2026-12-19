@@ -119,14 +119,67 @@ runs, then deploys with the official Pages actions. The `workflow_run` trigger
 also handles refresh commits made with `GITHUB_TOKEN`, which do not trigger
 ordinary push workflows. See [GitHub's workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-### Vercel
+### Vercel: store credentials in Vercel
 
-Import the GitHub repository into Vercel with build command `npm run build` and
-output directory `dist`. Keep `SITE_HOST` unset so the Pages deployment stays
-disabled. Use the same GitHub refresh workflow; its snapshot commits become
-source updates for Vercel's Git integration. Confirm that the integration deploys
-automated commits for your repository and plan. The Spotify/Steam credentials
-are only needed in GitHub Actions, not in the browser or Vercel build.
+The project's dashboard is https://vercel.com/evancurls-projects/personal-site
+and the website is https://evaninrig.vercel.app/.
+
+`vercel.json` sets the build command to `npm run build:vercel` and the output
+directory to `dist`. The build refreshes each configured service before Vite
+copies the public snapshots into the deployment. The credentials stay in the
+build process and are never included in browser JavaScript. Preview builds
+without credentials use the checked-in snapshots. Either service can be connected
+on its own; a partially configured service or failed request stops the build.
+
+1. Create an app in the [Spotify developer dashboard](https://developer.spotify.com/dashboard).
+   Use `https://evaninrig.vercel.app/` as the website, select Web API, and register
+   **`http://127.0.0.1:8888/callback`** as the redirect URI. This callback is for the
+   local authorization helper; no Vercel callback route is needed. Add the
+   app's Client ID and Client Secret to `.env.stats.local` on your computer.
+2. Obtain a [Steam Web API key](https://steamcommunity.com/dev/apikey). If asked
+   for a domain, use `evaninrig.vercel.app`. Add the key to `STEAM_API_KEY` in
+   `.env.stats.local`. To publish library/playtime stats, make sure your profile
+   and Game details allow public access; hidden playtime remains unavailable.
+3. Run `npm run stats:connect:spotify`, open the printed authorization URL, and
+   approve access to your Spotify account. The helper saves the refresh token in
+   the gitignored `.spotify-token.local.json`; do not paste the token into chat.
+4. In the Vercel project's **Environment Variables** settings, create the following
+   variables scoped to **Production**. Use **Secret** (called **Sensitive** in
+   older dashboard versions) for the three secret values below. Never prefix
+   any of these names with `VITE_`.
+
+   | Variable | Value | Type |
+   | --- | --- | --- |
+   | `SPOTIFY_CLIENT_ID` | Your Spotify app's Client ID | Config |
+   | `SPOTIFY_CLIENT_SECRET` | Your Spotify app's Client Secret | Secret |
+   | `SPOTIFY_REFRESH_TOKEN` | The `refreshToken` value from `.spotify-token.local.json` | Secret |
+   | `SPOTIFY_USER_ID` | `3o1van1xmw0mivf27zyvvotnz` | Config |
+   | `STEAM_API_KEY` | Your Steam Web API key | Secret |
+   | `STEAM_ID` | `76561198190027659` | Config |
+
+5. Deploy the source changes, including `vercel.json` and the new build script.
+   Verify the build settings show `npm run build:vercel` and `dist`, and use
+   Node.js 24.x. Changes to Vercel environment variables require a new deployment.
+   Look for `spotify: public snapshot updated.` and `steam: public snapshot updated.`
+   in the build logs, then check the last-updated timestamps on `#/spotify` and
+   `#/steam` and in `/stats/spotify.json` and `/stats/steam.json`.
+
+You do not need `STATS_ENABLED`, `SITE_HOST`, or a GitHub secret for this Vercel
+build approach. Stats refresh **on deployment**, not on page views or a schedule.
+For scheduled refreshes, the GitHub workflow above remains an alternative:
+keep credentials in Actions, use the ordinary `npm run build` Vercel command,
+and remove the `buildCommand` override from `vercel.json` so it uses that setting.
+Use one refresh approach at a time.
+
+Spotify may return a replacement refresh token, and refresh tokens can expire or
+be revoked. Vercel's build disk is temporary, so it cannot preserve that replacement
+for a later deployment. If build logs report a rotation or Spotify authorization
+fails, run the local connection helper again and replace the Vercel
+`SPOTIFY_REFRESH_TOKEN` before redeploying. A failed build keeps the existing
+successful deployment. A fully unattended Spotify setup would need durable private
+token storage in addition to environment variables. See
+[Spotify refresh tokens](https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens)
+and [Vercel environment variables](https://vercel.com/docs/environment-variables).
 
 No deployment or account authorization has been performed by adding these files.
 
@@ -141,6 +194,7 @@ No deployment or account authorization has been performed by adding these files.
 | API requests and public-field projections | `scripts/stats-api.mjs` |
 | Private local environment and token storage | `scripts/stats-env.mjs` |
 | Sync command | `scripts/sync-stats.mjs` |
+| Vercel build and credential validation | `scripts/build-vercel.mjs`, `vercel.json` |
 | Optional scheduled refresh | `.github/workflows/refresh-stats.yml` |
 | Optional GitHub Pages deployment | `.github/workflows/deploy-pages.yml` |
 

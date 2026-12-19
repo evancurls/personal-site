@@ -27,7 +27,8 @@ for (const service of ['spotify', 'steam']) {
       const result = await fetchSpotifyStats({ clientId, clientSecret, refreshToken, expectedUserId: process.env.SPOTIFY_USER_ID, onRefreshToken: (nextToken) => {
         saveRefreshToken(clientId, nextToken)
         console.log('Spotify issued a new refresh token, saved privately to .spotify-token.local.json.')
-        if (process.env.CI) console.warn('Update the SPOTIFY_REFRESH_TOKEN CI secret from that private token before the next run.')
+        if (process.env.VERCEL) console.warn('Spotify rotated its refresh token. Build storage is temporary: reconnect locally and replace SPOTIFY_REFRESH_TOKEN in Vercel before the next deployment.')
+        else if (process.env.CI) console.warn('Update the SPOTIFY_REFRESH_TOKEN CI secret from that private token before the next run.')
       } })
       data = result.data
     } else {

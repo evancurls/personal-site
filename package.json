@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:vercel": "node scripts/build-vercel.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "build:portable": "tsc -b && node scripts/build-portable.mjs",
@@ -14,7 +15,7 @@
     "verify": "node scripts/verify.mjs",
     "stats:connect:spotify": "node scripts/connect-spotify.mjs",
     "stats:sync": "node scripts/sync-stats.mjs",
-    "stats:test": "node --test scripts/stats.test.mjs"
+    "stats:test": "node --test scripts/stats.test.mjs scripts/build-vercel.test.mjs"
   },
   "dependencies": {
     "react": "^19.2.8",
