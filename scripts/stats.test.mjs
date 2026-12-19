@@ -81,6 +81,53 @@ test('Steam computes hours from the complete library and sorts both lists', asyn
   for (const forbidden of ['private-key', 'realname', 'loccityid']) assert(!JSON.stringify(result).includes(forbidden))
 })
 
+test('Steam showcases only earned achievements, prioritizes rarity, and bounds per-game requests', async () => {
+  const games = Array.from({ length: 12 }, (_, i) => ({ appid: i + 1, name: `Game ${i + 1}`, playtime_forever: (12 - i) * 60, img_icon_url: 'a'.repeat(40) }))
+  const base = steamFetcher({ library: { game_count: games.length, games }, recent: { total_count: 3, games: [games[11], games[10], games[1]].map((game, i) => ({ ...game, playtime_2weeks: 30 - i })) } })
+  const checked = []
+  const names = ['A', 'B', 'C', 'D', 'E', 'F', 'LOCKED']
+  const fetcher = async (url) => {
+    const parsed = new URL(url), app = parsed.searchParams.get('appid') || parsed.searchParams.get('gameid')
+    if (url.includes('GetPlayerAchievements')) {
+      checked.push(app)
+      return json({ playerstats: ['1', '2'].includes(app) ? { success: true, achievements: app === '1' ? names.map((apiname, i) => ({ apiname, achieved: apiname === 'LOCKED' ? 0 : 1, unlocktime: 1700000000 + i })) : [{ apiname: 'BOSS', achieved: 1, unlocktime: 1700000000 }] } : { success: false } })
+    }
+    if (url.includes('GetSchemaForGame')) return json({ game: { availableGameStats: { achievements: (app === '1' ? names : ['BOSS']).map((name) => ({ name, displayName: `Achievement ${name}`, description: 'Earned by playing.', icon: name === 'B' ? 'https://evil.example/icon.jpg' : 'http://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1/icon.jpg', privateMetadata: 'discard' })) } } })
+    if (url.includes('GetGlobalAchievementPercentagesForApp')) return json({ achievementpercentages: { achievements: app === '1' ? names.map((name, i) => ({ name, percent: i === 0 ? '0' : i === 6 ? .001 : i * 10 })) : [{ name: 'BOSS', percent: .1 }] } })
+    return base(url)
+  }
+  const result = await fetchSteamStats({ apiKey: 'private-key', steamId }, fetcher)
+  assert.equal(checked.length, 8)
+  assert.equal(new Set(checked).size, 8, 'overlapping recent/most-played games are checked once')
+  assert.deepEqual(checked.slice(0, 3), ['12', '11', '2'], 'recent games receive priority')
+  assert.equal(result.achievementShowcase.gamesAvailable, 2)
+  assert.equal(result.achievementShowcase.items.length, 6)
+  assert.equal(result.achievementShowcase.items[0].name, 'Achievement A')
+  assert.equal(result.achievementShowcase.items[0].globalPercent, 0)
+  assert.equal(result.achievementShowcase.items[1].name, 'Achievement BOSS')
+  assert(!result.achievementShowcase.items.some((item) => item.name.includes('LOCKED')))
+  assert(result.achievementShowcase.items[0].iconUrl.startsWith('https://steamcdn-a.akamaihd.net/'))
+  assert(!('iconUrl' in result.achievementShowcase.items.find((item) => item.name === 'Achievement B')))
+  assert.equal(result.mostPlayed[0].iconUrl, `https://media.steampowered.com/steamcommunity/public/images/apps/1/${'a'.repeat(40)}.jpg`)
+  for (const forbidden of ['private-key', 'privateMetadata', 'realname', 'loccityid']) assert(!JSON.stringify(result).includes(forbidden))
+})
+
+test('Private achievements and missing metadata do not break game stats or fabricate rarity', async () => {
+  const base = steamFetcher({ library: { game_count: 2, games: [{ appid: 1, name: 'Available game', playtime_forever: 120 }, { appid: 2, name: 'Private game', playtime_forever: 60 }] }, recent: { total_count: 0 } })
+  const result = await fetchSteamStats({ steamId }, async (url) => {
+    if (url.includes('GetPlayerAchievements')) return url.includes('appid=1') ? json({ playerstats: { success: true, achievements: [{ apiname: 'earned', name: 'An unlock', achieved: 1, unlocktime: 0 }] } }) : json({}, 403)
+    if (url.includes('GetSchemaForGame')) return json({ game: { availableGameStats: { achievements: {} } } })
+    if (url.includes('GetGlobalAchievementPercentagesForApp')) return json({}, 503)
+    return base(url)
+  })
+  assert.equal(result.totalMinutes, 180)
+  assert.equal(result.achievementShowcase.gamesChecked, 2)
+  assert.equal(result.achievementShowcase.gamesAvailable, 1)
+  assert.equal(result.achievementShowcase.items[0].name, 'An unlock')
+  assert.equal(result.achievementShowcase.items[0].globalPercent, null)
+  assert.equal(result.achievementShowcase.items[0].unlockedAt, null)
+})
+
 test('Private Steam game details remain unknown, while an empty public library is zero', async () => {
   const privateStats = await fetchSteamStats({ steamId }, steamFetcher({ library: {}, recent: {} }))
   assert.equal(privateStats.libraryVisible, false)

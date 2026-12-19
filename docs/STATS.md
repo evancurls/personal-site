@@ -42,9 +42,26 @@ Older snapshots without images, unavailable images, and failed image loads use
 initials or a music-note placeholder while keeping names and links readable.
 
 Steam shows level, games owned/played, total recorded library hours, past-two-week
-hours, recently played games, and the ten most-played games. Private or unavailable
+hours, three recently played games, and the nine most-played games. Private or unavailable
 game details stay unknown (—), rather than showing zero. Totals cover the games
 returned by Steam, including played free games. See the [Steam player API](https://partner.steamgames.com/doc/webapi/IPlayerService?l=english).
+
+Steam uses matching compact cover grids: a 3×1 row for recent games and a 3×3
+grid for most played, with square cover tiles and playtime captions. Artwork comes directly from Steam's
+CDN, falling back to the game's header, API-provided icon, then initials if art
+is missing. These blocks share the music page's 420px/300px width limits.
+
+The achievement showcase features up to six **unlocked** achievements. Each sync
+checks up to eight distinct games, prioritizing the three recent games, then
+the most-played games. Earned achievements are joined to their names/icons and
+global unlock percentages, sorted by rarity (lowest percentage first), then
+unlock date. Missing percentages remain unknown; they are never treated as zero.
+The showcase is a selection from these games, not a scan of the whole library or
+an import of the showcase configured on your Steam profile. The caption identifies
+the number of games checked. Unsupported games and private achievement data are
+skipped without blocking the core stats; icons/rarity can fall back independently.
+No additional credential is needed. See
+[Steam achievement APIs](https://partner.steamgames.com/doc/webapi/ISteamUserStats?language=english).
 
 ## Connect locally
 

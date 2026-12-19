@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { PageHeading } from '../components/Content'
 import { ActivitySection, SnapshotNote } from '../components/Activity'
 import { ArtistRanking, TrackMosaic } from '../components/SpotifyHighlights'
 import { activityProfiles, listeningPeriods, parseSpotifyStats, serviceLink } from '../content/activity'
@@ -26,7 +25,7 @@ export function SpotifyContent({ snapshot }: { snapshot: StatsSnapshot<SpotifySt
 export default function Spotify() {
   const state = useStats('spotify', parseSpotifyStats)
   return <div className="activity-page">
-    <PageHeading title="Spotify" description="What’s been on repeat." />
+    <h1 className="sr-only">Spotify</h1>
     {state.status === 'loading' && <p className="activity-message" role="status">Loading listening stats…</p>}
     {state.status === 'error' && <p className="activity-message" role="alert">Listening stats are temporarily unavailable. Please try again later.</p>}
     {state.status === 'loaded' && <SpotifyContent snapshot={state.snapshot} />}

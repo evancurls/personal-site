@@ -123,5 +123,15 @@
         "bookName": "Yumi and the Nightmare Painter",
         "bookAuthor": "Brandon Sanderson",
         "yearReading": "2026"
+    },
+    {
+        "bookName": "The Pragmatic Programmer",
+        "bookAuthor": "Andrew Hunt",
+        "yearReading": "currently reading"
+    },
+    {
+        "bookName": "The Fires of December",
+        "bookAuthor": "Brandon Sanderson",
+        "yearReading": "to read"
     }
 ]

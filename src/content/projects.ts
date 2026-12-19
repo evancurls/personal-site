@@ -14,13 +14,23 @@ export const projects: Project[] = [
       'Collaborated with faculty to translate classroom needs into technical features, delivering a scalable tool for live Q&A sessions.',
     ],
     sections: [
-      { heading: 'A closer look', paragraphs: ['Add screenshots, a walkthrough, and what you learned while building this project.'], placeholder: true },
+      // { heading: 'A closer look', paragraphs: ['Add screenshots, a walkthrough, and what you learned while building this project.'], placeholder: true },
     ],
     placeholder: false,
   },
   {
     slug: 'volleyvision',
     title: 'VolleyVision',
+    links: [{ label: 'Live app', url: 'https://volley-vision.vercel.app/' }],
+    showcase: {
+      url: 'https://volley-vision.vercel.app/',
+      description: '',
+      features: [
+        { title: 'Video library', description: 'Search recordings and browse the Favorites, Unreviewed, and Processing views.' },
+        { title: 'Tracking overlays', description: 'Toggle players, ball detections, motion trails, and labels during video review.' },
+        { title: 'Clip-by-clip review', description: 'Explore detected plays and adjust the confidence threshold to refine the annotations.' },
+      ],
+    },
     role: 'Team Lead - Runner-Up, Waves Invitation Hackathon',
     dates: 'March 2026 - March 2026',
     summary: 'An AI-powered analytics platform with a video library, ball trajectory visualizations, and real-time player tracking.',
@@ -30,7 +40,7 @@ export const projects: Project[] = [
       'Built the React web application and video-presentation workflow for uploads, frame-extraction integration, and annotation overlays.',
     ],
     sections: [
-      { heading: 'A closer look', paragraphs: ['Add a demo, architecture notes, and reflections on leading the team.'], placeholder: true },
+      // { heading: 'A closer look', paragraphs: ['Add a demo, architecture notes, and reflections on leading the team.'], placeholder: true },
     ],
     placeholder: false,
   },
@@ -46,7 +56,7 @@ export const projects: Project[] = [
       'Designed and integrated a lexer, parser, symbol table, and code generator adhering to compiler design principles.',
     ],
     sections: [
-      { heading: 'A closer look', paragraphs: ['Add an example program, the generated assembly, and your design decisions.'], placeholder: true },
+      // { heading: 'A closer look', paragraphs: ['Add an example program, the generated assembly, and your design decisions.'], placeholder: true },
     ],
     placeholder: false,
   },

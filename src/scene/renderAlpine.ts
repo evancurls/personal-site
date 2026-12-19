@@ -1,14 +1,16 @@
 import * as THREE from 'three'
 import { BRIDGE_DECK, BRIDGE_LENGTH, BRIDGE_RADIUS, SPAN, SPANS, TUNNEL_MOUTH, TUNNEL_END, TUNNEL_HIDE, TUNNEL_RADIUS, TUNNEL_FLOOR, TUNNEL_SPRING, fractal, isTunnelCavity, random, terrainHeight, trackPoint, trackCoordinates, trainDistances } from './terrain'
-import type { SceneLight } from './palette'
+import { lighting, lightFrames } from './palette'
+import { solarPosition } from './time'
+import { sceneDiagnostics } from './diagnostics'
+import type { SceneClock } from './clock'
+import { batchMeshes } from './batch'
 
-export interface AlpineScene { setLight: (light: SceneLight) => void; setPlaying: (playing: boolean) => void; setExpanded: (expanded: boolean, animate?: boolean) => void; resetTrain: () => void; dispose: () => void }
+export interface AlpineScene { setPlaying: (playing: boolean) => void; setExpanded: (expanded: boolean, animate?: boolean) => void; resetTrain: () => void; dispose: () => void }
 
-const lighting = {
-  noon: { sky: '#7f9caf', horizon: '#c8cdd0', fog: '#a6b4ba', sun: '#ffecd0', sunIntensity: 3.1, ambient: 1.65, exposure: .95, key: [-130, 180, 65], density: .0015, grain: .045 },
-  sunset: { sky: '#596477', horizon: '#d9b29b', fog: '#8d929f', sun: '#ffbe87', sunIntensity: 2.7, ambient: 1.15, exposure: .85, key: [-160, 80, 110], density: .0018, grain: .055 },
-  midnight: { sky: '#091320', horizon: '#26394d', fog: '#152738', sun: '#a9c5e6', sunIntensity: .8, ambient: .38, exposure: .65, key: [-100, 150, 70], density: .0024, grain: .065 },
-}
+const paletteColors = new Map(lighting.map((frame) => [frame, {
+  sky: new THREE.Color(frame.sky), horizon: new THREE.Color(frame.horizon), fog: new THREE.Color(frame.fog), sun: new THREE.Color(frame.sun),
+}]))
 
 function stoneTexture() {
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = 512
@@ -32,7 +34,7 @@ function stoneTexture() {
 const skyVertex = `varying vec3 direction;
 void main(){vec4 world=modelMatrix*vec4(position,1.);direction=world.xyz-cameraPosition;gl_Position=projectionMatrix*viewMatrix*world;}`
 const skyFragment = `
-varying vec3 direction; uniform vec3 zenith,horizon,keyDirection; uniform float night;
+varying vec3 direction; uniform vec3 zenith,horizon,keyDirection,moonDirection; uniform float night;
 float rnd(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+vec2(1)),f.x),f.y);}
 void main(){vec3 d=normalize(direction);float h=max(d.y,0.);vec3 c=mix(horizon,zenith,pow(h,.5));
@@ -40,14 +42,16 @@ vec2 p=d.xz/(max(d.y,.06)+.15)*1.7;float cloud=n(p)*.55+n(p*2.1)*.28+n(p*4.2)*.1
 float cover=smoothstep(.49,.76,cloud)*smoothstep(0.,.17,d.y)*.48;
 c=mix(c,mix(horizon,vec3(.78,.80,.80),.4)*(1.-night*.68),cover);
 float sun=max(dot(d,keyDirection),0.);c+=vec3(1.,.72,.43)*pow(sun,160.)*.45*(1.-night);
-c+=vec3(.8,.9,1.)*pow(sun,1600.)*.5*night;
+c+=vec3(.8,.9,1.)*pow(max(dot(d,moonDirection),0.),1600.)*.5*night;
 float star=step(.9987,rnd(floor(d.xz/max(d.y,.1)*600.)))*night*smoothstep(.12,.4,d.y);c+=star*.35;
 gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`
 
-export function createAlpineScene(canvas: HTMLCanvasElement): AlpineScene {
+export function createAlpineScene(canvas: HTMLCanvasElement, clock: SceneClock): AlpineScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'low-power' })
+  const diagnose = sceneDiagnostics(canvas)
+  if (diagnose) renderer.info.autoReset = false
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -74,7 +78,8 @@ export function createAlpineScene(canvas: HTMLCanvasElement): AlpineScene {
   Object.assign(sun.shadow.camera, { left: -170, right: 170, top: 160, bottom: -160, near: 1, far: 700 })
   sun.shadow.normalBias = .3; sun.shadow.bias = -.00015; scene.add(sun); sun.target.position.set(0, 30, 0); scene.add(sun.target)
 
-  const skyMaterial = material(new THREE.ShaderMaterial({ vertexShader: skyVertex, fragmentShader: skyFragment, side: THREE.BackSide, depthWrite: false, uniforms: { zenith: { value: new THREE.Color('#596477') }, horizon: { value: new THREE.Color('#d9b29b') }, keyDirection: { value: sun.position.clone().normalize() }, night: { value: 0 } } }))
+  const moonDirection = new THREE.Vector3(-100, 150, 70).normalize()
+  const skyMaterial = material(new THREE.ShaderMaterial({ vertexShader: skyVertex, fragmentShader: skyFragment, side: THREE.BackSide, depthWrite: false, uniforms: { zenith: { value: new THREE.Color('#596477') }, horizon: { value: new THREE.Color('#d9b29b') }, keyDirection: { value: sun.position.clone().normalize() }, moonDirection: { value: moonDirection }, night: { value: 0 } } }))
   const sky = mesh(geometry(new THREE.SphereGeometry(1200, 32, 16)), skyMaterial); sky.name = 'Atmospheric sky'; sky.renderOrder = -1; sky.frustumCulled = false
 
   // One triangulated terrain surface: snow deposition follows slope and altitude.
@@ -109,7 +114,7 @@ export function createAlpineScene(canvas: HTMLCanvasElement): AlpineScene {
   const bark = material(new THREE.MeshStandardMaterial({ color: '#484a41', roughness: 1 }))
   const pine = material(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true }))
   const forest = new THREE.Group(); forest.name = 'Terrain-anchored pine forest'; scene.add(forest)
-  function foliage(seed: number) {
+  function foliage(seed: number, levels = 20, branches = 10) {
     const vertices: number[] = [], shades: number[] = []
     const green = new THREE.Color('#263a35'), dust = new THREE.Color('#b7c3c2')
     const triangle = (a: number[], b: number[], c: number[], snowAmount: number, variation: number) => {
@@ -117,9 +122,9 @@ export function createAlpineScene(canvas: HTMLCanvasElement): AlpineScene {
       const shade = green.clone().lerp(dust, snowAmount).multiplyScalar(.75 + variation * .35)
       for (let k = 0; k < 3; k++) shades.push(shade.r, shade.g, shade.b)
     }
-    for (let level = 0; level < 20; level++) for (let branch = 0; branch < 10; branch++) {
-      const r = random(seed + level * 71 + branch * 13), angle = branch / 10 * Math.PI * 2 + level * 1.79 + r * .5
-      const radius = (1 - level / 20) * (2.8 + r * .9), y = 2.4 + level * .57 + r * .4, width = radius * .22
+    for (let level = 0; level < levels; level++) for (let branch = 0; branch < branches; branch++) {
+      const r = random(seed + level * 71 + branch * 13), angle = branch / branches * Math.PI * 2 + level * 1.79 + r * .5
+      const radius = (1 - level / levels) * (2.8 + r * .9), y = 2.4 + level / levels * 11.4 + r * .4, width = radius * .22 * 10 / branches
       const dx = Math.cos(angle), dz = Math.sin(angle), px = -dz, pz = dx
       const root = [dx * .18, y + .55, dz * .18], tip = [dx * radius, y - .45, dz * radius]
       const left = [dx * radius * .63 + px * width, y - .34 - r * .2, dz * radius * .63 + pz * width]
@@ -133,15 +138,34 @@ export function createAlpineScene(canvas: HTMLCanvasElement): AlpineScene {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(shades, 3)); g.computeVertexNormals()
     return geometry(g)
   }
-  const parts = [{ g: geometry(new THREE.CylinderGeometry(.12, .25, 13, 5)), m: bark, y: 6.5 }, { g: foliage(981), m: pine, y: 0 }]
-  for (const part of parts) {
-    const instances = new THREE.InstancedMesh(part.g, part.m, trunks.length)
-    instances.castShadow = true; instances.receiveShadow = true
-    trunks.forEach((tree, i) => {
-      object.position.set(tree.x, tree.y + part.y * tree.scale, tree.z); object.scale.setScalar(tree.scale); object.rotation.set(0, tree.rotation, 0); object.updateMatrix(); instances.setMatrixAt(i, object.matrix)
-      color.setScalar(.78 + random(i + part.y) * .32); instances.setColorAt(i, color)
+  const trunkGeometry = geometry(new THREE.CylinderGeometry(.12, .25, 13, 5))
+  // The camera only zooms, so distance bands stay fixed and never pop. Nearby
+  // trees retain all their branches; distant silhouettes use fewer triangles.
+  const forestBands = [
+    { trees: trunks.filter((t) => Math.hypot(t.x - 75, t.z - 180) < 180), levels: 20, branches: 10 },
+    { trees: trunks.filter((t) => { const d = Math.hypot(t.x - 75, t.z - 180); return d >= 180 && d < 350 }), levels: 12, branches: 8 },
+    { trees: trunks.filter((t) => Math.hypot(t.x - 75, t.z - 180) >= 350), levels: 8, branches: 6 },
+  ]
+  for (const band of forestBands) {
+    const parts = [{ g: trunkGeometry, m: bark, y: 6.5 }, { g: foliage(981, band.levels, band.branches), m: pine, y: 0 }]
+    // Small spatial batches let both the view and shadow cameras reject trees
+    // outside their frusta, instead of drawing the entire valley each time.
+    const cells = new Map<string, { tree: typeof trunks[number]; index: number }[]>()
+    band.trees.forEach((tree, index) => {
+      const key = `${Math.floor(tree.x / 120)}:${Math.floor(tree.z / 120)}`
+      const cell = cells.get(key) ?? []
+      cell.push({ tree, index }); cells.set(key, cell)
     })
-    forest.add(instances)
+    for (const cell of cells.values()) for (const part of parts) {
+      const instances = new THREE.InstancedMesh(part.g, part.m, cell.length)
+      instances.castShadow = true; instances.receiveShadow = true
+      cell.forEach(({ tree, index }, i) => {
+        object.position.set(tree.x, tree.y + part.y * tree.scale, tree.z); object.scale.setScalar(tree.scale); object.rotation.set(0, tree.rotation, 0); object.updateMatrix(); instances.setMatrixAt(i, object.matrix)
+        color.setScalar(.78 + random(index + part.y) * .32); instances.setColorAt(i, color)
+      })
+      instances.computeBoundingSphere()
+      forest.add(instances)
+    }
   }
 
   const bridge = new THREE.Group(); bridge.name = 'Curved masonry viaduct'; scene.add(bridge)
@@ -307,6 +331,9 @@ export function createAlpineScene(canvas: HTMLCanvasElement): AlpineScene {
     rod(new THREE.Vector3(0, 6.1, -3.4), new THREE.Vector3(0, 5.4, 0), support)
   }
 
+  batchMeshes(bridge).forEach((g) => resources.add(g))
+  cars.forEach((car) => batchMeshes(car).forEach((g) => resources.add(g)))
+
   // The final pass treats terrain, train, sky, and bridge identically.
   const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }); target.samples = 2
   const postScene = new THREE.Scene(), postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
@@ -326,41 +353,82 @@ export function createAlpineScene(canvas: HTMLCanvasElement): AlpineScene {
   function positionTrain() {
     trainDistances(seconds).forEach((s, i) => { const car = cars[i], p = trackPoint(s); car.position.set(p.x, p.y + 1.565, p.z); car.rotation.y = p.angle; car.visible = Math.abs(s) < TUNNEL_HIDE })
   }
-  function setLight(light: SceneLight) {
-    const l = lighting[light]
-    skyMaterial.uniforms.zenith.value.set(l.sky); skyMaterial.uniforms.horizon.value.set(l.horizon); skyMaterial.uniforms.night.value = light === 'midnight' ? 1 : 0
-    sun.position.set(l.key[0], l.key[1], l.key[2]); skyMaterial.uniforms.keyDirection.value.copy(sun.position).normalize()
-    sun.color.set(l.sun); sun.intensity = l.sunIntensity; hemi.intensity = l.ambient
-    ;(scene.fog as THREE.FogExp2).color.set(l.fog); (scene.fog as THREE.FogExp2).density = l.density
-    windows.emissiveIntensity = light === 'midnight' ? 1.6 : light === 'sunset' ? .45 : .02
-    windows.color.set(light === 'midnight' ? '#e6ba75' : '#254453')
-    renderer.toneMappingExposure = l.exposure; post.uniforms.grain.value = l.grain; renderer.shadowMap.needsUpdate = true; dirty = true; canvas.dataset.light = light
+  const lightDirection = new THREE.Vector3(), targetDirection = new THREE.Vector3(), shadowDirection = new THREE.Vector3()
+  const blendedColor = new THREE.Color()
+  const darkWindows = new THREE.Color('#254453'), litWindows = new THREE.Color('#e6ba75')
+  let pendingShadow = false, lastSceneTime = 0, lightingUntil = 0
+  function setTime(timestamp: number, blend = 1) {
+    const { altitude, azimuth } = solarPosition(timestamp)
+    const { lower, upper, mix } = lightFrames(altitude)
+    const from = paletteColors.get(lower)!, to = paletteColors.get(upper)!
+    const scalar = (key: 'sunIntensity' | 'ambient' | 'exposure' | 'density' | 'grain' | 'night') => THREE.MathUtils.lerp(lower[key], upper[key], mix)
+    const blendColor = (output: THREE.Color, a: THREE.Color, b: THREE.Color) => output.lerp(blendedColor.copy(a).lerp(b, mix), blend)
+    const night = THREE.MathUtils.lerp(skyMaterial.uniforms.night.value, scalar('night'), blend)
+    blendColor(skyMaterial.uniforms.zenith.value, from.sky, to.sky)
+    blendColor(skyMaterial.uniforms.horizon.value, from.horizon, to.horizon)
+    skyMaterial.uniforms.night.value = night
+    const elevation = THREE.MathUtils.degToRad(altitude), bearing = THREE.MathUtils.degToRad(azimuth)
+    // North is -Z, east is +X. Night retains the original scene's artistic moonlight.
+    targetDirection.set(Math.sin(bearing) * Math.cos(elevation), Math.sin(elevation), -Math.cos(bearing) * Math.cos(elevation))
+    skyMaterial.uniforms.keyDirection.value.lerp(targetDirection, blend).normalize()
+    targetDirection.lerp(moonDirection, night).normalize()
+    lightDirection.lerp(targetDirection, blend).normalize()
+    sun.position.copy(lightDirection).multiplyScalar(250).add(sun.target.position)
+    blendColor(sun.color, from.sun, to.sun)
+    sun.intensity = THREE.MathUtils.lerp(sun.intensity, scalar('sunIntensity'), blend)
+    hemi.intensity = THREE.MathUtils.lerp(hemi.intensity, scalar('ambient'), blend)
+    blendColor((scene.fog as THREE.FogExp2).color, from.fog, to.fog)
+    ;(scene.fog as THREE.FogExp2).density = THREE.MathUtils.lerp((scene.fog as THREE.FogExp2).density, scalar('density'), blend)
+    windows.emissiveIntensity = .02 + night * 1.58
+    windows.color.copy(darkWindows).lerp(litWindows, night)
+    renderer.toneMappingExposure = THREE.MathUtils.lerp(renderer.toneMappingExposure, scalar('exposure'), blend)
+    post.uniforms.grain.value = THREE.MathUtils.lerp(post.uniforms.grain.value, scalar('grain'), blend)
+    // Batched geometry makes per-frame shadow updates affordable. Reuse them
+    // only for imperceptibly small changes, rather than stepping them at 8 Hz.
+    pendingShadow = shadowDirection.distanceToSquared(lightDirection) > .000001
+    canvas.dataset.time = new Date(timestamp).toISOString()
   }
   function resize() {
     const width = Math.max(1, canvas.clientWidth), height = Math.max(1, canvas.clientHeight)
     renderer.setSize(width, height, false); target.setSize(Math.floor(width * renderer.getPixelRatio()), Math.floor(height * renderer.getPixelRatio()))
     camera.aspect = width / height; cameraTransition = null; camera.fov = fieldOfView(); camera.updateProjectionMatrix(); dirty = true
   }
-  const observer = new ResizeObserver(resize); observer.observe(canvas); resize(); setLight('sunset'); positionTrain()
+  const observer = new ResizeObserver(resize); observer.observe(canvas); resize(); setTime(Date.now()); positionTrain()
   const draw = (now: number) => {
     if (disposed) return
     raf = requestAnimationFrame(draw)
     const delta = Math.min((now - previous) / 1000, .1); previous = now
     if (document.hidden) return
     if (playing) seconds += delta
+    const sceneTime = clock.read(now, Date.now())
+    const timeChanged = clock.mode === 'live' ? Math.floor(sceneTime / 1000) !== Math.floor(lastSceneTime / 1000) : Math.abs(sceneTime - lastSceneTime) > 1
+    if (timeChanged) lightingUntil = now + 500
+    const lightingActive = now < lightingUntil
+    const animating = playing || timeChanged || lightingActive || cameraTransition !== null
+    const interval = expanded || lightingActive || cameraTransition || clock.mode === 'lapse' ? 1000 / 60 : 1000 / 30
+    if ((!dirty && !animating) || now - lastFrame < interval - .75) return
+    if (lightingActive) {
+      setTime(sceneTime, 1 - Math.exp(-Math.min((now - lastFrame) / 1000, .1) / .075))
+      lastSceneTime = sceneTime
+    }
+    if (pendingShadow) {
+      shadowDirection.copy(lightDirection); pendingShadow = false
+      renderer.shadowMap.needsUpdate = true
+    }
     if (cameraTransition) {
       const progress = Math.min(1, (now - cameraTransition.start) / 950), eased = progress * progress * (3 - 2 * progress)
       camera.fov = THREE.MathUtils.lerp(cameraTransition.from, cameraTransition.to, eased); camera.updateProjectionMatrix(); dirty = true
       if (progress === 1) cameraTransition = null
     }
-    if (!dirty && (!playing || now - lastFrame < 1000 / 24)) return
     if (playing) { positionTrain(); post.uniforms.time.value = seconds }
+    const renderStart = diagnose ? performance.now() : 0, shadowUpdated = renderer.shadowMap.needsUpdate
+    if (diagnose) renderer.info.reset()
     renderer.setRenderTarget(target); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(postScene, postCamera)
+    diagnose?.(now, performance.now() - renderStart, renderer.info.render.calls, renderer.info.render.triangles, shadowUpdated)
     lastFrame = now; dirty = false; canvas.dataset.state = 'ready'
   }
   raf = requestAnimationFrame(draw)
   return {
-    setLight,
     setPlaying(value) { playing = value; dirty = true },
     setExpanded(value, animate = true) {
       expanded = value

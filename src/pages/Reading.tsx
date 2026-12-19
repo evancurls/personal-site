@@ -19,6 +19,7 @@ function BookList({ books }: { books: Book[] }) {
 
 export function BookSections({ books }: { books: Book[] }) {
   const current = books.filter((book) => book.yearReading === 'currently reading')
+  const toRead = books.filter((book) => book.yearReading === 'to read')
   const years = [...new Set(books.flatMap((book) => typeof book.yearReading === 'number' ? [book.yearReading] : []))].sort((a, b) => b - a)
 
   return (
@@ -26,6 +27,10 @@ export function BookSections({ books }: { books: Book[] }) {
       <section className="reading-section" id="currently-reading" aria-labelledby="currently-reading-heading">
         <h2 id="currently-reading-heading">Currently reading</h2>
         {current.length ? <BookList books={current} /> : <p className="reading-empty">Nothing on the nightstand right now.</p>}
+      </section>
+      <section className="reading-section" id="to-read" aria-labelledby="to-read-heading">
+        <h2 id="to-read-heading">To read</h2>
+        {toRead.length ? <BookList books={toRead} /> : <p className="reading-empty">No books queued yet.</p>}
       </section>
       {years.map((year) => {
         const finished = books.filter((book) => book.yearReading === year)

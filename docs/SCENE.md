@@ -71,27 +71,80 @@ The terrain uses a denser mesh with interpolated normals and softened small-scal
 height variation, retaining slope-dependent snow and rock colors. Instanced trees
 have irregular radial branches with uneven snow deposition. The bridge uses
 extruded arch geometry, raised stone voussoirs, and a procedurally generated
-masonry color/bump texture. Noon, sunset, and midnight adjust the same scene's
-lighting, sky, haze, exposure, and window emission.
+masonry color/bump texture. Continuous solar-elevation keyframes adjust the same
+scene's lighting, sky, haze, exposure, and window emission.
+
+## Geneva time and daylight
+
+The background starts in live mode. Its date and clock use `Europe/Zurich`,
+including the switch between CET and CEST, regardless of the visitor's timezone.
+[SunCalc](https://github.com/mourner/suncalc) calculates solar altitude, bearing,
+sunrise, and sunset for Geneva (46.2044° N, 6.1432° E). The clock ticks each second;
+lighting follows the scene clock at render-frame precision. This works entirely in the browser and
+needs no API credentials or hosting configuration.
+
+The landscape viewer shows the actual Geneva clock alongside a scene-time
+slider. Drag the slider, scroll over its timeline, or use the arrow keys to
+preview another time on the selected day. The solar arc and rise/set labels
+follow that day's seasonal daylight. **Time Lapse** cycles the day in 90 seconds;
+**Now** resumes the live clock and lighting. Pausing the train is independent of
+the clock. Changing time preserves the train's position and the camera framing.
+The slider spans the actual civil day: 23 hours at the spring DST change and 25
+at the autumn change. Repeated hours have distinct CET/CEST labels.
+
+Night uses the original artistic moonlight, rather than a lunar ephemeris.
+Weather and seasonal terrain do not change: this is solar-based lighting for the
+existing winter railway scene, not a live weather feed or a geographic view of
+Geneva/Vevey. SunCalc's BSD license is included in `public/licenses/suncalc.txt`.
 
 ## Review and edit
 
-Select **View the landscape** on the site. Switch between the three light studies
-and use Pause/Play train. Escape or Back to the page returns to the content.
+Select **View the landscape** on the site. Use the time slider, Time Lapse, Now,
+and Pause/Play train. Escape or Back to the page returns to the content.
 Reduced-motion preferences disable automatic train movement and camera animation.
-Hidden tabs do not render; paused scenes render only when something changes or
-the camera is transitioning.
+Time lapse starts only on request. Hidden tabs do not render or advance time lapse;
+live time catches up on return. Paused scenes render only when something changes
+or the camera is transitioning.
+
+## Frame pacing
+
+A shared monotonic clock drives the renderer directly. Time lapse is independent
+of React updates and timer frequency, and wheel movement preserves fractional
+minutes. Slider/cursor movement follows animation frames; the isolated text panel
+updates at most ten times per second. Opening the viewer starts its UI loop;
+closing it stops that loop. Lighting eases over 75ms instead of jumping between
+minute buckets. Shadows follow the light each rendered frame when it moves,
+rather than advancing in 120ms jumps.
+
+Bridge details are batched by material and shadow state. Each train carriage is
+batched separately in its own coordinates, retaining independent track motion,
+glowing windows, and tunnel visibility. Nearby trees retain their original branch
+detail. Distant trees use fewer, wider branches to retain canopy coverage. Spatial
+forest batches allow the view and shadow cameras to cull unseen trees. Because
+the camera position stays fixed during zoom, these detail bands never switch or
+pop. The control panel uses a translucent fill without a per-frame backdrop blur.
+
+The scene targets 60fps in the viewer and during time changes, and 30fps for
+background train motion, subject to device performance. To profile locally, open
+`http://127.0.0.1:4173/?sceneProfile=1#/`, enter the viewer, and start Time Lapse.
+The canvas's `data-profile` attribute reports rolling frame intervals, CPU render
+submission times, draw calls, and triangles. It is opt-in; no measurements are
+sent anywhere. Frame intervals include browser/GPU scheduling; CPU submission
+time is not a GPU timer. Paused/idle frame gaps are intentional.
 
 - `src/scene/renderAlpine.ts`: world geometry, camera, lights, materials, animation.
 - `src/scene/terrain.ts`: terrain and shared railway geometry.
-- `src/scene/palette.ts`: lighting-control labels.
+- `src/scene/palette.ts`: solar-elevation lighting keyframes.
+- `src/scene/time.ts`: Geneva timezone, solar calculations, and day timeline.
+- `src/scene/clock.ts`: monotonic playback, preview, pause/resume, and live modes.
+- `src/scene/batch.ts`: transform-preserving geometry batching.
+- `src/scene/SceneTimeControls.tsx`: independent controls and frame-synchronized slider.
 - `src/scene/SceneExperience.tsx`: React lifecycle, viewer, motion controls.
 - `src/scene/scene.css`: page/background composition and responsive controls.
 
-The renderer is dynamically imported, caps pixel density at 1.5 and motion at
-24fps, and disposes GPU resources when unmounted. It requires WebGL. There is
+The renderer is dynamically imported, caps pixel density at 1.5, and disposes
+GPU resources when unmounted. It requires WebGL. There is
 no downloaded model or image dependency. Three.js is installed from npm.
 
-This remains the first visual milestone: three lighting studies, rather than a
-live local-time/daylight/weather simulation. The scene follows the supplied
-alpine railway reference and is not presented as a geographic view of Vevey.
+The scene follows the supplied alpine railway reference and is not presented as
+a geographic view of Vevey.

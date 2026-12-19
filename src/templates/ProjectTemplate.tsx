@@ -1,5 +1,6 @@
 import type { Project } from '../content/types'
 import { ContentSections, PageHeading } from '../components/Content'
+import ProjectShowcase from '../components/ProjectShowcase'
 
 /** Reusable project layout. Add another object in src/content/projects.ts. */
 export default function ProjectTemplate({ project }: { project: Project }) {
@@ -9,6 +10,7 @@ export default function ProjectTemplate({ project }: { project: Project }) {
       <PageHeading title={project.title} description={project.summary} placeholder={project.placeholder}>
         <p className="meta">{project.role}<br />{project.dates}</p>
       </PageHeading>
+      {project.showcase && <ProjectShowcase project={project} />}
       <section className="content-section">
         <h2>Contributions</h2>
         <ul>{project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>

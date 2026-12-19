@@ -1,12 +1,10 @@
 import { education, experience, profile, publications, skills } from '../content/profile'
-import { PageHeading } from '../components/Content'
 
 export default function Resume() {
   return (
     <article>
-      <PageHeading title="Experience" description="Work, education, and research.">
-        <a className="resume-download" href={profile.resumeFile} download="Evan-Inrig-Resume.pdf">Download resume ↓ <span className="meta">PDF</span></a>
-      </PageHeading>
+      <h1 className="sr-only">Experience</h1>
+      <a className="resume-download" href={profile.resumeFile} download="Evan-Inrig-Resume.pdf">Download resume ↓ <span className="meta">PDF</span></a>
       <section className="content-section" aria-labelledby="work-heading">
         <h2 id="work-heading">Work</h2>
         {experience.map((job) => <section className="resume-entry" key={job.title}>

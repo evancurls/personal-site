@@ -81,13 +81,30 @@ links: [
 ],
 ```
 
-No guessed project URLs are included. Each resume project has an explicitly
-marked “A closer look” placeholder for future screenshots and longer notes.
+VolleyVision links to the verified live app at `https://volley-vision.vercel.app/`.
+Its optional `showcase` field adds a framed interactive preview and feature notes
+above the contributions. Add the same structure to another project when it has
+a live app you want to show:
+
+```ts
+showcase: {
+  url: 'https://volley-vision.vercel.app/',
+  description: 'A brief introduction to what visitors can explore.',
+  features: [
+    { title: 'Video library', description: 'A short explanation of the feature.' },
+  ],
+},
+```
+
+The app must permit embedding in an iframe. The preview uses a 1280×800 desktop
+viewport scaled to the available width; the full-app links remain available on
+phones. It loads lazily, has a descriptive title, and runs in a sandbox that
+allows its scripts, same-origin storage, forms, and media presentation. It cannot
+navigate the portfolio's top-level page. No showcase appears unless configured.
 
 ## Add or update books
 
-Edit `public/books.json`. The list starts empty (`[]`). Each book has exactly
-three fields:
+Edit `public/books.json`. Each book has exactly three fields:
 
 ```json
 [
@@ -97,6 +114,11 @@ three fields:
     "yearReading": "currently reading"
   },
   {
+    "bookName": "A book you want to read",
+    "bookAuthor": "Author name",
+    "yearReading": "to read"
+  },
+  {
     "bookName": "A book you finished",
     "bookAuthor": "Another author",
     "yearReading": 2026
@@ -104,8 +126,9 @@ three fields:
 ]
 ```
 
-Use `"currently reading"` to put a book in the first section. Use a four-digit
-year (a number or quoted string) for finished books. Years appear newest first;
+Use `"currently reading"` for the first section and `"to read"` for the queue
+below it. Use a four-digit year (a number or quoted string) for finished books.
+Status values ignore capitalization and surrounding spaces. Years appear newest first;
 books within each section keep their order in the JSON. Author names appear in
 muted italics, aligned to the right, with dotted leaders between title and author.
 

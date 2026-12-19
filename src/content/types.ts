@@ -25,6 +25,11 @@ export interface Project {
   sections: Section[]
   placeholder: boolean
   links?: { label: string; url: string }[]
+  showcase?: {
+    url: string
+    description: string
+    features: { title: string; description: string }[]
+  }
 }
 
 export interface SimplePage {

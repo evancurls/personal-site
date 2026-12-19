@@ -24,7 +24,7 @@ titles, dates, and bullets. Other personal content is visibly marked as placehol
 The supplied resume is available at `public/resume.pdf`.
 
 The reading list starts empty. Add books to `public/books.json` using exactly
-`bookName`, `bookAuthor`, and `yearReading` (a year or `"currently reading"`).
+`bookName`, `bookAuthor`, and `yearReading` (a year, `"currently reading"`, or `"to read"`).
 The page groups books automatically and loads the file on refresh. See the
 [book editing instructions](docs/EDITING.md#add-or-update-books) for an example.
 
@@ -37,7 +37,7 @@ refreshes on GitHub Pages or Vercel. API credentials stay outside the browser.
 
 The background is a Three.js alpine landscape with a curved masonry viaduct,
 moving train, perspective, shadows, atmosphere, and film grain. Select **View the
-landscape** to review noon, sunset, and midnight lighting. See
+landscape** for a live Geneva clock, a scrollable day timeline, and time lapse. See
 [docs/SCENE.md](docs/SCENE.md) for rendering research and scene sources.
 
 ## Build

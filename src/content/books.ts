@@ -1,7 +1,7 @@
 export interface Book {
   bookName: string
   bookAuthor: string
-  yearReading: number | 'currently reading'
+  yearReading: number | 'currently reading' | 'to read'
 }
 
 export const readingPage = {
@@ -28,13 +28,13 @@ export function parseBooks(value: unknown): Book[] {
       throw new Error(`${label} needs a nonempty bookName and bookAuthor.`)
     }
     const year = typeof yearReading === 'string' ? yearReading.trim().toLowerCase() : yearReading
-    if (year !== 'currently reading' && ((typeof year !== 'string' && typeof year !== 'number') || !/^[1-9]\d{3}$/.test(String(year)))) {
-      throw new Error(`${label}: yearReading must be a four-digit year or "currently reading".`)
+    if (year !== 'currently reading' && year !== 'to read' && ((typeof year !== 'string' && typeof year !== 'number') || !/^[1-9]\d{3}$/.test(String(year)))) {
+      throw new Error(`${label}: yearReading must be a four-digit year, "currently reading", or "to read".`)
     }
     return {
       bookName: bookName.trim(),
       bookAuthor: bookAuthor.trim(),
-      yearReading: year === 'currently reading' ? year : Number(year),
+      yearReading: year === 'currently reading' || year === 'to read' ? year : Number(year),
     }
   })
 }

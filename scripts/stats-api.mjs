@@ -55,6 +55,58 @@ export async function fetchSpotifyStats({ clientId, clientSecret, refreshToken, 
   }
 }
 
+function steamArtwork(value) {
+  try {
+    const url = new URL(value)
+    const trusted = url.hostname.endsWith('.steamstatic.com') || ['media.steampowered.com', 'images.steamusercontent.com', 'steamcdn-a.akamaihd.net'].includes(url.hostname)
+    if (!trusted || !['http:', 'https:'].includes(url.protocol) || url.port || url.username || url.password) return undefined
+    url.protocol = 'https:'
+    return url.href
+  } catch { return undefined }
+}
+
+async function fetchAchievementShowcase(games, steamId, get) {
+  const items = []
+  let gamesAvailable = 0
+  for (const game of games) {
+    // Unsupported games and private achievements must not break library stats.
+    try {
+      const player = (await get('ISteamUserStats/GetPlayerAchievements/v1/', { appid: String(game.appid), l: 'english' })).playerstats
+      if (player?.success !== true || !Array.isArray(player.achievements)) continue
+      gamesAvailable++
+      const unlocked = player.achievements.filter((entry) => entry?.achieved === 1 && typeof entry.apiname === 'string' && entry.apiname)
+      if (!unlocked.length) continue
+      const [schema, global] = await Promise.all([
+        get('ISteamUserStats/GetSchemaForGame/v2/', { appid: String(game.appid), l: 'english' }).catch(() => null),
+        get('ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/', { gameid: String(game.appid) }).catch(() => null),
+      ])
+      const schemaItems = schema?.game?.availableGameStats?.achievements
+      const globalItems = global?.achievementpercentages?.achievements
+      const definitions = new Map((Array.isArray(schemaItems) ? schemaItems : []).filter(Boolean).map((entry) => [entry.name, entry]))
+      const percentages = new Map((Array.isArray(globalItems) ? globalItems : []).filter(Boolean).map((entry) => [entry.name, entry.percent]))
+      for (const entry of unlocked) {
+        const definition = definitions.get(entry.apiname)
+        const rawPercent = percentages.get(entry.apiname)
+        const percent = typeof rawPercent === 'number' || (typeof rawPercent === 'string' && rawPercent.trim()) ? Number(rawPercent) : NaN
+        const iconUrl = steamArtwork(definition?.icon)
+        const timestamp = typeof entry.unlocktime === 'number' && entry.unlocktime > 0 ? new Date(entry.unlocktime * 1000) : null
+        items.push({
+          id: `${game.appid}:${entry.apiname}`,
+          name: definition?.displayName || entry.name || entry.apiname,
+          description: definition?.description || entry.description || '',
+          gameName: game.name || player.gameName || `Game ${game.appid}`,
+          url: `https://steamcommunity.com/profiles/${steamId}/stats/${game.appid}/?tab=achievements`,
+          ...(iconUrl ? { iconUrl } : {}),
+          unlockedAt: timestamp && Number.isFinite(timestamp.getTime()) ? timestamp.toISOString() : null,
+          globalPercent: Number.isFinite(percent) && percent >= 0 && percent <= 100 ? percent : null,
+        })
+      }
+    } catch { /* No public achievement data for this game. */ }
+  }
+  items.sort((a, b) => (a.globalPercent ?? Infinity) - (b.globalPercent ?? Infinity) || (Date.parse(b.unlockedAt) || 0) - (Date.parse(a.unlockedAt) || 0) || a.id.localeCompare(b.id))
+  return { items: items.slice(0, 6), gamesChecked: games.length, gamesAvailable }
+}
+
 export async function fetchSteamStats({ apiKey, steamId }, fetcher = fetch) {
   if (!/^\d{17}$/.test(steamId)) throw new Error('STEAM_ID must be a 17-digit SteamID64.')
   const get = (path, params = {}) => {
@@ -76,7 +128,14 @@ export async function fetchSteamStats({ apiKey, steamId }, fetcher = fetch) {
   if (recentVisible && recent.total_count > 0) list(recent.games, 'Steam recent activity')
   const games = library.games ?? []
   const recentGames = recent.games ?? []
-  const project = (game, minutes) => ({ id: String(game.appid), name: game.name || `Game ${game.appid}`, detail: '', url: `https://store.steampowered.com/app/${encodeURIComponent(game.appid)}/`, minutes: number(minutes) })
+  const mostPlayed = libraryVisible ? games.filter((game) => number(game.playtime_forever) > 0).sort((a, b) => number(b.playtime_forever) - number(a.playtime_forever)).slice(0, 10) : []
+  const recentlyPlayed = recentVisible ? recentGames.sort((a, b) => number(b.playtime_2weeks) - number(a.playtime_2weeks)).slice(0, 10) : []
+  const candidates = [...new Map([...recentlyPlayed.slice(0, 3), ...mostPlayed].filter((game) => /^\d+$/.test(String(game.appid))).map((game) => [String(game.appid), game])).values()].slice(0, 8)
+  const achievementShowcase = await fetchAchievementShowcase(candidates, steamId, get)
+  const project = (game, minutes) => {
+    const iconUrl = /^\d+$/.test(String(game.appid)) && typeof game.img_icon_url === 'string' && /^[a-f\d]{40}$/i.test(game.img_icon_url) ? `https://media.steampowered.com/steamcommunity/public/images/apps/${game.appid}/${game.img_icon_url}.jpg` : undefined
+    return { id: String(game.appid), name: game.name || `Game ${game.appid}`, detail: '', url: `https://store.steampowered.com/app/${encodeURIComponent(game.appid)}/`, minutes: number(minutes), ...(iconUrl ? { iconUrl } : {}) }
+  }
   return {
     profile: { name: player.personaname || 'Steam', url: `https://steamcommunity.com/profiles/${steamId}/` },
     level: typeof level === 'number' && level >= 0 ? level : null,
@@ -85,7 +144,8 @@ export async function fetchSteamStats({ apiKey, steamId }, fetcher = fetch) {
     gamesPlayed: libraryVisible ? games.filter((game) => number(game.playtime_forever) > 0).length : null,
     totalMinutes: libraryVisible ? games.reduce((sum, game) => sum + number(game.playtime_forever), 0) : null,
     recentMinutes: recentVisible ? recentGames.reduce((sum, game) => sum + number(game.playtime_2weeks), 0) : null,
-    mostPlayed: libraryVisible ? games.filter((game) => number(game.playtime_forever) > 0).sort((a, b) => number(b.playtime_forever) - number(a.playtime_forever)).slice(0, 10).map((game) => project(game, game.playtime_forever)) : [],
-    recentGames: recentVisible ? recentGames.sort((a, b) => number(b.playtime_2weeks) - number(a.playtime_2weeks)).slice(0, 10).map((game) => project(game, game.playtime_2weeks)) : [],
+    mostPlayed: mostPlayed.map((game) => project(game, game.playtime_forever)),
+    recentGames: recentlyPlayed.map((game) => project(game, game.playtime_2weeks)),
+    achievementShowcase,
   }
 }
