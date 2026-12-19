@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T04:45:36.992Z",
+  "updatedAt": "2026-12-19T05:18:31.032Z",
   "data": {
     "profile": {
       "name": "evan",
@@ -12,61 +12,71 @@
             "id": "3zz52ViyCBcplK0ftEVPSS",
             "name": "Quadeca",
             "detail": "",
-            "url": "https://open.spotify.com/artist/3zz52ViyCBcplK0ftEVPSS"
+            "url": "https://open.spotify.com/artist/3zz52ViyCBcplK0ftEVPSS",
+            "imageUrl": "https://i.scdn.co/image/ab676161000051741eee118b4a489ddd3de9f47b"
           },
           {
             "id": "2eVTKG3Z5bbKk2OWMIe3iL",
             "name": "Internet Girl",
             "detail": "",
-            "url": "https://open.spotify.com/artist/2eVTKG3Z5bbKk2OWMIe3iL"
+            "url": "https://open.spotify.com/artist/2eVTKG3Z5bbKk2OWMIe3iL",
+            "imageUrl": "https://i.scdn.co/image/ab6761610000517488c3c237c425f287283a2113"
           },
           {
             "id": "5zaSiNpGxS2lOvZTIZiOQX",
             "name": "Racing Mount Pleasant",
             "detail": "",
-            "url": "https://open.spotify.com/artist/5zaSiNpGxS2lOvZTIZiOQX"
+            "url": "https://open.spotify.com/artist/5zaSiNpGxS2lOvZTIZiOQX",
+            "imageUrl": "https://i.scdn.co/image/ab6761610000517491c098c72ec67626b5296a96"
           },
           {
             "id": "2qWWux0rPt1TL9UsygIpCA",
             "name": "isobel",
             "detail": "",
-            "url": "https://open.spotify.com/artist/2qWWux0rPt1TL9UsygIpCA"
+            "url": "https://open.spotify.com/artist/2qWWux0rPt1TL9UsygIpCA",
+            "imageUrl": "https://i.scdn.co/image/ab676161000051744b64c3c49ca93f80cfeb437a"
           },
           {
             "id": "4QM5QCHicznALtX885CnZC",
             "name": "Slayyyter",
             "detail": "",
-            "url": "https://open.spotify.com/artist/4QM5QCHicznALtX885CnZC"
+            "url": "https://open.spotify.com/artist/4QM5QCHicznALtX885CnZC",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174d475efee7c254f7e77a2d306"
           },
           {
             "id": "3YQKmKGau1PzlVlkL1iodx",
             "name": "Twenty One Pilots",
             "detail": "",
-            "url": "https://open.spotify.com/artist/3YQKmKGau1PzlVlkL1iodx"
+            "url": "https://open.spotify.com/artist/3YQKmKGau1PzlVlkL1iodx",
+            "imageUrl": "https://i.scdn.co/image/ab6761610000517461a7ea26d33ded218cd1e59d"
           },
           {
             "id": "3MekbRujJg5VZThubOlrkR",
             "name": "Ninajirachi",
             "detail": "",
-            "url": "https://open.spotify.com/artist/3MekbRujJg5VZThubOlrkR"
+            "url": "https://open.spotify.com/artist/3MekbRujJg5VZThubOlrkR",
+            "imageUrl": "https://i.scdn.co/image/ab676161000051746363b3a1630b8811a4d3d718"
           },
           {
             "id": "6fHEaFnFgMxMAtDt7mFoQ3",
             "name": "tsubi club",
             "detail": "",
-            "url": "https://open.spotify.com/artist/6fHEaFnFgMxMAtDt7mFoQ3"
+            "url": "https://open.spotify.com/artist/6fHEaFnFgMxMAtDt7mFoQ3",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174c65d8681d3d4dbb49dd6ff83"
           },
           {
             "id": "6R1kfr0GIWnwxY4zW11Vag",
             "name": "Frost Children",
             "detail": "",
-            "url": "https://open.spotify.com/artist/6R1kfr0GIWnwxY4zW11Vag"
+            "url": "https://open.spotify.com/artist/6R1kfr0GIWnwxY4zW11Vag",
+            "imageUrl": "https://i.scdn.co/image/ab6761610000517451daae4f55980f7ff0ea8c30"
           },
           {
             "id": "7HfUJxeVTgrvhk0eWHFzV7",
             "name": "underscores",
             "detail": "",
-            "url": "https://open.spotify.com/artist/7HfUJxeVTgrvhk0eWHFzV7"
+            "url": "https://open.spotify.com/artist/7HfUJxeVTgrvhk0eWHFzV7",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174de8dfaf8e64fee65ef479e68"
           }
         ],
         "tracks": [
@@ -74,61 +84,71 @@
             "id": "00AOxFmaoLC1ZCVm3GGx9z",
             "name": "YES",
             "detail": "Internet Girl",
-            "url": "https://open.spotify.com/track/00AOxFmaoLC1ZCVm3GGx9z"
+            "url": "https://open.spotify.com/track/00AOxFmaoLC1ZCVm3GGx9z",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02aaa2eec2510e683e8621f98e"
           },
           {
             "id": "4X3IYJyBLMVvynSDkSagAw",
             "name": "undercover",
             "detail": "isobel",
-            "url": "https://open.spotify.com/track/4X3IYJyBLMVvynSDkSagAw"
+            "url": "https://open.spotify.com/track/4X3IYJyBLMVvynSDkSagAw",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02ccfebc9feff18de7d575672f"
           },
           {
             "id": "1GByRY0038slEpQTh9rDnb",
             "name": "ALL THE SAME",
             "detail": "Internet Girl",
-            "url": "https://open.spotify.com/track/1GByRY0038slEpQTh9rDnb"
+            "url": "https://open.spotify.com/track/1GByRY0038slEpQTh9rDnb",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02aaa2eec2510e683e8621f98e"
           },
           {
             "id": "7JPIagJJZxempq6ucn5HO3",
             "name": "ON THE EDGE",
             "detail": "Internet Girl",
-            "url": "https://open.spotify.com/track/7JPIagJJZxempq6ucn5HO3"
+            "url": "https://open.spotify.com/track/7JPIagJJZxempq6ucn5HO3",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02aaa2eec2510e683e8621f98e"
           },
           {
             "id": "3EL4Oe5IpZHaceyhCo9lEP",
             "name": "Regular guy",
             "detail": "Quadeca",
-            "url": "https://open.spotify.com/track/3EL4Oe5IpZHaceyhCo9lEP"
+            "url": "https://open.spotify.com/track/3EL4Oe5IpZHaceyhCo9lEP",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02022501794da0a51a2fcfb81a"
           },
           {
             "id": "3UeyOO6wbjl7kgoPzyPy4O",
             "name": "Life 1 (where did the time go)",
             "detail": "Quadeca",
-            "url": "https://open.spotify.com/track/3UeyOO6wbjl7kgoPzyPy4O"
+            "url": "https://open.spotify.com/track/3UeyOO6wbjl7kgoPzyPy4O",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02022501794da0a51a2fcfb81a"
           },
           {
             "id": "7vF6TrYKMf4urmP4F5iXav",
             "name": "HIGH AS HEAVEN",
             "detail": "Internet Girl",
-            "url": "https://open.spotify.com/track/7vF6TrYKMf4urmP4F5iXav"
+            "url": "https://open.spotify.com/track/7vF6TrYKMf4urmP4F5iXav",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02aaa2eec2510e683e8621f98e"
           },
           {
             "id": "4Hw4Jzjb66b6IIkHxtqeuk",
             "name": "Fuck Mon Ordinateur",
             "detail": "Ninajirachi, Cannelle",
-            "url": "https://open.spotify.com/track/4Hw4Jzjb66b6IIkHxtqeuk"
+            "url": "https://open.spotify.com/track/4Hw4Jzjb66b6IIkHxtqeuk",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e025627491f58da1415e3d01f08"
           },
           {
             "id": "0nrPmwBtNoPu8Klq66t2Ft",
             "name": "Like you always do",
             "detail": "Quadeca",
-            "url": "https://open.spotify.com/track/0nrPmwBtNoPu8Klq66t2Ft"
+            "url": "https://open.spotify.com/track/0nrPmwBtNoPu8Klq66t2Ft",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02022501794da0a51a2fcfb81a"
           },
           {
             "id": "2J9OFEf6MwAjyFr9gvHdfB",
             "name": "Hell of a time",
             "detail": "Quadeca",
-            "url": "https://open.spotify.com/track/2J9OFEf6MwAjyFr9gvHdfB"
+            "url": "https://open.spotify.com/track/2J9OFEf6MwAjyFr9gvHdfB",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02022501794da0a51a2fcfb81a"
           }
         ]
       },
@@ -138,61 +158,71 @@
             "id": "3zz52ViyCBcplK0ftEVPSS",
             "name": "Quadeca",
             "detail": "",
-            "url": "https://open.spotify.com/artist/3zz52ViyCBcplK0ftEVPSS"
+            "url": "https://open.spotify.com/artist/3zz52ViyCBcplK0ftEVPSS",
+            "imageUrl": "https://i.scdn.co/image/ab676161000051741eee118b4a489ddd3de9f47b"
           },
           {
             "id": "6fHEaFnFgMxMAtDt7mFoQ3",
             "name": "tsubi club",
             "detail": "",
-            "url": "https://open.spotify.com/artist/6fHEaFnFgMxMAtDt7mFoQ3"
+            "url": "https://open.spotify.com/artist/6fHEaFnFgMxMAtDt7mFoQ3",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174c65d8681d3d4dbb49dd6ff83"
           },
           {
             "id": "7HfUJxeVTgrvhk0eWHFzV7",
             "name": "underscores",
             "detail": "",
-            "url": "https://open.spotify.com/artist/7HfUJxeVTgrvhk0eWHFzV7"
+            "url": "https://open.spotify.com/artist/7HfUJxeVTgrvhk0eWHFzV7",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174de8dfaf8e64fee65ef479e68"
           },
           {
             "id": "3dz0NnIZhtKKeXZxLOxCam",
             "name": "Porter Robinson",
             "detail": "",
-            "url": "https://open.spotify.com/artist/3dz0NnIZhtKKeXZxLOxCam"
+            "url": "https://open.spotify.com/artist/3dz0NnIZhtKKeXZxLOxCam",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174f67786cf70976b5d87b27b5a"
           },
           {
             "id": "5RADpgYLOuS2ZxDq7ggYYH",
             "name": "Death Grips",
             "detail": "",
-            "url": "https://open.spotify.com/artist/5RADpgYLOuS2ZxDq7ggYYH"
+            "url": "https://open.spotify.com/artist/5RADpgYLOuS2ZxDq7ggYYH",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174d7f3f929aa8032fdcff1d349"
           },
           {
             "id": "3MekbRujJg5VZThubOlrkR",
             "name": "Ninajirachi",
             "detail": "",
-            "url": "https://open.spotify.com/artist/3MekbRujJg5VZThubOlrkR"
+            "url": "https://open.spotify.com/artist/3MekbRujJg5VZThubOlrkR",
+            "imageUrl": "https://i.scdn.co/image/ab676161000051746363b3a1630b8811a4d3d718"
           },
           {
             "id": "2Ex4vjQ6mSh5woTlDWto6d",
             "name": "Masayoshi Takanaka",
             "detail": "",
-            "url": "https://open.spotify.com/artist/2Ex4vjQ6mSh5woTlDWto6d"
+            "url": "https://open.spotify.com/artist/2Ex4vjQ6mSh5woTlDWto6d",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174d675cbb190672fb7c8c7a9dd"
           },
           {
             "id": "5zaSiNpGxS2lOvZTIZiOQX",
             "name": "Racing Mount Pleasant",
             "detail": "",
-            "url": "https://open.spotify.com/artist/5zaSiNpGxS2lOvZTIZiOQX"
+            "url": "https://open.spotify.com/artist/5zaSiNpGxS2lOvZTIZiOQX",
+            "imageUrl": "https://i.scdn.co/image/ab6761610000517491c098c72ec67626b5296a96"
           },
           {
             "id": "3YQKmKGau1PzlVlkL1iodx",
             "name": "Twenty One Pilots",
             "detail": "",
-            "url": "https://open.spotify.com/artist/3YQKmKGau1PzlVlkL1iodx"
+            "url": "https://open.spotify.com/artist/3YQKmKGau1PzlVlkL1iodx",
+            "imageUrl": "https://i.scdn.co/image/ab6761610000517461a7ea26d33ded218cd1e59d"
           },
           {
             "id": "1oPRcJUkloHaRLYx0olBLJ",
             "name": "Magdalena Bay",
             "detail": "",
-            "url": "https://open.spotify.com/artist/1oPRcJUkloHaRLYx0olBLJ"
+            "url": "https://open.spotify.com/artist/1oPRcJUkloHaRLYx0olBLJ",
+            "imageUrl": "https://i.scdn.co/image/ab676161000051748257ff04aaf62d848030efeb"
           }
         ],
         "tracks": [
@@ -200,61 +230,71 @@
             "id": "0wOs5b6Ltx8rrQbFW19mq7",
             "name": "reclusive wizard leaves tower",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/0wOs5b6Ltx8rrQbFW19mq7"
+            "url": "https://open.spotify.com/track/0wOs5b6Ltx8rrQbFW19mq7",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "5aOzorPE9Pa7AxXG9hnXMG",
             "name": "BURNMATERIAL",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/5aOzorPE9Pa7AxXG9hnXMG"
+            "url": "https://open.spotify.com/track/5aOzorPE9Pa7AxXG9hnXMG",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "3UeyOO6wbjl7kgoPzyPy4O",
             "name": "Life 1 (where did the time go)",
             "detail": "Quadeca",
-            "url": "https://open.spotify.com/track/3UeyOO6wbjl7kgoPzyPy4O"
+            "url": "https://open.spotify.com/track/3UeyOO6wbjl7kgoPzyPy4O",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02022501794da0a51a2fcfb81a"
           },
           {
             "id": "4Igg8mbd6pk97aFdMpTFf1",
             "name": "You're serious, aren't you ?",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/4Igg8mbd6pk97aFdMpTFf1"
+            "url": "https://open.spotify.com/track/4Igg8mbd6pk97aFdMpTFf1",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "0iX9RT9NmaeX9yEflLXTzc",
             "name": "lil qoo",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/0iX9RT9NmaeX9yEflLXTzc"
+            "url": "https://open.spotify.com/track/0iX9RT9NmaeX9yEflLXTzc",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "6J634TZ2oCHjSwd13yuKHZ",
             "name": "bbbackboard",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/6J634TZ2oCHjSwd13yuKHZ"
+            "url": "https://open.spotify.com/track/6J634TZ2oCHjSwd13yuKHZ",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "6oS2zvTFyl6S7WilvvtHCy",
             "name": "Recap :",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/6oS2zvTFyl6S7WilvvtHCy"
+            "url": "https://open.spotify.com/track/6oS2zvTFyl6S7WilvvtHCy",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "7gWJ8WuqsRs4nWKQfr8phG",
             "name": "strawberry☆chop",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/7gWJ8WuqsRs4nWKQfr8phG"
+            "url": "https://open.spotify.com/track/7gWJ8WuqsRs4nWKQfr8phG",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "4mMW7j3QfSOAR2MSsTKnaq",
             "name": "( ╥﹏╥ )",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/4mMW7j3QfSOAR2MSsTKnaq"
+            "url": "https://open.spotify.com/track/4mMW7j3QfSOAR2MSsTKnaq",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "06eO9bBnfvyrQ10D0wwGcN",
             "name": "( fallout )",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/06eO9bBnfvyrQ10D0wwGcN"
+            "url": "https://open.spotify.com/track/06eO9bBnfvyrQ10D0wwGcN",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           }
         ]
       },
@@ -264,61 +304,71 @@
             "id": "1WZarnZpWEv7dDtjAETt4X",
             "name": "yeule",
             "detail": "",
-            "url": "https://open.spotify.com/artist/1WZarnZpWEv7dDtjAETt4X"
+            "url": "https://open.spotify.com/artist/1WZarnZpWEv7dDtjAETt4X",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174b6c1ad3abfcf0e306e2e3ba6"
           },
           {
             "id": "2rLGlNI6htigNxx172qxLu",
             "name": "Jane Remover",
             "detail": "",
-            "url": "https://open.spotify.com/artist/2rLGlNI6htigNxx172qxLu"
+            "url": "https://open.spotify.com/artist/2rLGlNI6htigNxx172qxLu",
+            "imageUrl": "https://i.scdn.co/image/ab676161000051749edd4c31232bd4288c6f708b"
           },
           {
             "id": "7HfUJxeVTgrvhk0eWHFzV7",
             "name": "underscores",
             "detail": "",
-            "url": "https://open.spotify.com/artist/7HfUJxeVTgrvhk0eWHFzV7"
+            "url": "https://open.spotify.com/artist/7HfUJxeVTgrvhk0eWHFzV7",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174de8dfaf8e64fee65ef479e68"
           },
           {
             "id": "3zz52ViyCBcplK0ftEVPSS",
             "name": "Quadeca",
             "detail": "",
-            "url": "https://open.spotify.com/artist/3zz52ViyCBcplK0ftEVPSS"
+            "url": "https://open.spotify.com/artist/3zz52ViyCBcplK0ftEVPSS",
+            "imageUrl": "https://i.scdn.co/image/ab676161000051741eee118b4a489ddd3de9f47b"
           },
           {
             "id": "5PbpKlxQE0Ktl5lcNABoFf",
             "name": "Car Seat Headrest",
             "detail": "",
-            "url": "https://open.spotify.com/artist/5PbpKlxQE0Ktl5lcNABoFf"
+            "url": "https://open.spotify.com/artist/5PbpKlxQE0Ktl5lcNABoFf",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174be1423263bfb1e277f06fed6"
           },
           {
             "id": "6R1kfr0GIWnwxY4zW11Vag",
             "name": "Frost Children",
             "detail": "",
-            "url": "https://open.spotify.com/artist/6R1kfr0GIWnwxY4zW11Vag"
+            "url": "https://open.spotify.com/artist/6R1kfr0GIWnwxY4zW11Vag",
+            "imageUrl": "https://i.scdn.co/image/ab6761610000517451daae4f55980f7ff0ea8c30"
           },
           {
             "id": "1oPRcJUkloHaRLYx0olBLJ",
             "name": "Magdalena Bay",
             "detail": "",
-            "url": "https://open.spotify.com/artist/1oPRcJUkloHaRLYx0olBLJ"
+            "url": "https://open.spotify.com/artist/1oPRcJUkloHaRLYx0olBLJ",
+            "imageUrl": "https://i.scdn.co/image/ab676161000051748257ff04aaf62d848030efeb"
           },
           {
             "id": "3MekbRujJg5VZThubOlrkR",
             "name": "Ninajirachi",
             "detail": "",
-            "url": "https://open.spotify.com/artist/3MekbRujJg5VZThubOlrkR"
+            "url": "https://open.spotify.com/artist/3MekbRujJg5VZThubOlrkR",
+            "imageUrl": "https://i.scdn.co/image/ab676161000051746363b3a1630b8811a4d3d718"
           },
           {
             "id": "0epOFNiUfyON9EYx7Tpr6V",
             "name": "The Strokes",
             "detail": "",
-            "url": "https://open.spotify.com/artist/0epOFNiUfyON9EYx7Tpr6V"
+            "url": "https://open.spotify.com/artist/0epOFNiUfyON9EYx7Tpr6V",
+            "imageUrl": "https://i.scdn.co/image/ab6761610000517498856eea770468af6dd999d9"
           },
           {
             "id": "3PP6ghmOlDl2jaKaH0avUN",
             "name": "Black Country, New Road",
             "detail": "",
-            "url": "https://open.spotify.com/artist/3PP6ghmOlDl2jaKaH0avUN"
+            "url": "https://open.spotify.com/artist/3PP6ghmOlDl2jaKaH0avUN",
+            "imageUrl": "https://i.scdn.co/image/ab67616100005174b6ace408c5e1762b36061f23"
           }
         ],
         "tracks": [
@@ -326,61 +376,71 @@
             "id": "0wOs5b6Ltx8rrQbFW19mq7",
             "name": "reclusive wizard leaves tower",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/0wOs5b6Ltx8rrQbFW19mq7"
+            "url": "https://open.spotify.com/track/0wOs5b6Ltx8rrQbFW19mq7",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "4U9ZjqhaGF9wl56899E4sW",
             "name": "Besties",
             "detail": "Black Country, New Road",
-            "url": "https://open.spotify.com/track/4U9ZjqhaGF9wl56899E4sW"
+            "url": "https://open.spotify.com/track/4U9ZjqhaGF9wl56899E4sW",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02876f720551132b50c9232fad"
           },
           {
             "id": "5aOzorPE9Pa7AxXG9hnXMG",
             "name": "BURNMATERIAL",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/5aOzorPE9Pa7AxXG9hnXMG"
+            "url": "https://open.spotify.com/track/5aOzorPE9Pa7AxXG9hnXMG",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "42a9PusvgFnyH0WgdCn6PV",
             "name": "London Song",
             "detail": "Ninajirachi",
-            "url": "https://open.spotify.com/track/42a9PusvgFnyH0WgdCn6PV"
+            "url": "https://open.spotify.com/track/42a9PusvgFnyH0WgdCn6PV",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e023b9b742c5c525af6e6767d87"
           },
           {
             "id": "4Igg8mbd6pk97aFdMpTFf1",
             "name": "You're serious, aren't you ?",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/4Igg8mbd6pk97aFdMpTFf1"
+            "url": "https://open.spotify.com/track/4Igg8mbd6pk97aFdMpTFf1",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "0iX9RT9NmaeX9yEflLXTzc",
             "name": "lil qoo",
             "detail": "tsubi club",
-            "url": "https://open.spotify.com/track/0iX9RT9NmaeX9yEflLXTzc"
+            "url": "https://open.spotify.com/track/0iX9RT9NmaeX9yEflLXTzc",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f1e30eb7b9ab00cb4666c6f1"
           },
           {
             "id": "2QfA2znZln0n0k2zdo91RZ",
             "name": "Your New Place",
             "detail": "Racing Mount Pleasant",
-            "url": "https://open.spotify.com/track/2QfA2znZln0n0k2zdo91RZ"
+            "url": "https://open.spotify.com/track/2QfA2znZln0n0k2zdo91RZ",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0252501e69190f5d7b6c9f7ab3"
           },
           {
             "id": "3UeyOO6wbjl7kgoPzyPy4O",
             "name": "Life 1 (where did the time go)",
             "detail": "Quadeca",
-            "url": "https://open.spotify.com/track/3UeyOO6wbjl7kgoPzyPy4O"
+            "url": "https://open.spotify.com/track/3UeyOO6wbjl7kgoPzyPy4O",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02022501794da0a51a2fcfb81a"
           },
           {
             "id": "56Vk4WrIrTr3Jg7hReNZVb",
             "name": "Happy Birthday",
             "detail": "Black Country, New Road",
-            "url": "https://open.spotify.com/track/56Vk4WrIrTr3Jg7hReNZVb"
+            "url": "https://open.spotify.com/track/56Vk4WrIrTr3Jg7hReNZVb",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e02876f720551132b50c9232fad"
           },
           {
             "id": "6raYznZkOrvB3n7B2Ur3zr",
             "name": "It's You",
             "detail": "Ninajirachi, daine",
-            "url": "https://open.spotify.com/track/6raYznZkOrvB3n7B2Ur3zr"
+            "url": "https://open.spotify.com/track/6raYznZkOrvB3n7B2Ur3zr",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e023b9b742c5c525af6e6767d87"
           }
         ]
       }
@@ -390,61 +450,71 @@
         "id": "5yCPFKqHK0laxBJHPlYhup",
         "name": "踏浪",
         "detail": "DJ小女孩",
-        "url": "https://open.spotify.com/track/5yCPFKqHK0laxBJHPlYhup"
+        "url": "https://open.spotify.com/track/5yCPFKqHK0laxBJHPlYhup",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e027ad228cef085d65855837d63"
       },
       {
         "id": "4Wzbc6CcSotUHPfkM3xRTB",
         "name": "最天使",
         "detail": "DJ小女孩, DJ小男孩",
-        "url": "https://open.spotify.com/track/4Wzbc6CcSotUHPfkM3xRTB"
+        "url": "https://open.spotify.com/track/4Wzbc6CcSotUHPfkM3xRTB",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e027ad228cef085d65855837d63"
       },
       {
         "id": "2nkUml7xREiWco0j4w593J",
         "name": "醉清风",
         "detail": "DJ小女孩, eden2001",
-        "url": "https://open.spotify.com/track/2nkUml7xREiWco0j4w593J"
+        "url": "https://open.spotify.com/track/2nkUml7xREiWco0j4w593J",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e027ad228cef085d65855837d63"
       },
       {
         "id": "0e2KOGn0bPQnZHb8AiOmt0",
         "name": "喊压声的那俩人",
         "detail": "DJ小女孩, MC小敏感",
-        "url": "https://open.spotify.com/track/0e2KOGn0bPQnZHb8AiOmt0"
+        "url": "https://open.spotify.com/track/0e2KOGn0bPQnZHb8AiOmt0",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e027ad228cef085d65855837d63"
       },
       {
         "id": "0Znx8xHAeW0QhAdGFqb30P",
         "name": "爱爱不爱",
         "detail": "DJ小女孩",
-        "url": "https://open.spotify.com/track/0Znx8xHAeW0QhAdGFqb30P"
+        "url": "https://open.spotify.com/track/0Znx8xHAeW0QhAdGFqb30P",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e027ad228cef085d65855837d63"
       },
       {
         "id": "0XFEGYtPrX7OkFYhy20edo",
         "name": "爱我的请爱我",
         "detail": "DJ小女孩",
-        "url": "https://open.spotify.com/track/0XFEGYtPrX7OkFYhy20edo"
+        "url": "https://open.spotify.com/track/0XFEGYtPrX7OkFYhy20edo",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e027ad228cef085d65855837d63"
       },
       {
         "id": "5jqygKCMKxbNeKLsfFQ8zj",
         "name": "败类",
         "detail": "DJ小女孩",
-        "url": "https://open.spotify.com/track/5jqygKCMKxbNeKLsfFQ8zj"
+        "url": "https://open.spotify.com/track/5jqygKCMKxbNeKLsfFQ8zj",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e027ad228cef085d65855837d63"
       },
       {
         "id": "5f8pV5izAeJ0N6aSZo3y7F",
         "name": "归",
         "detail": "DJ小女孩",
-        "url": "https://open.spotify.com/track/5f8pV5izAeJ0N6aSZo3y7F"
+        "url": "https://open.spotify.com/track/5f8pV5izAeJ0N6aSZo3y7F",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e027ad228cef085d65855837d63"
       },
       {
         "id": "4ol6vAGKIpm4nhoMIKTJBP",
         "name": "CERTIFIED SOCIAL MASTURBATOR, Pt. 2",
         "detail": "what is your name?",
-        "url": "https://open.spotify.com/track/4ol6vAGKIpm4nhoMIKTJBP"
+        "url": "https://open.spotify.com/track/4ol6vAGKIpm4nhoMIKTJBP",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02fceaf92fb5456795a6b882a4"
       },
       {
         "id": "0Zn8edCw2Mji9rqYA28Ci4",
         "name": "CERTIFIED SOCIAL MASTURBATOR, Pt. 1",
         "detail": "what is your name?",
-        "url": "https://open.spotify.com/track/0Zn8edCw2Mji9rqYA28Ci4"
+        "url": "https://open.spotify.com/track/0Zn8edCw2Mji9rqYA28Ci4",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02fceaf92fb5456795a6b882a4"
       }
     ]
   }

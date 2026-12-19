@@ -26,10 +26,20 @@ it does not query Spotify or Steam. Failed requests preserve the previous file.
 You can connect either service independently.
 
 Spotify shows top artists and tracks for approximately 4 weeks, 6 months, and the
-past year, plus the latest 10 available tracks. Rankings are Spotify affinity,
+past year, plus the latest three available tracks. Rankings are Spotify affinity,
 not exact play counts. The API does not provide a lifetime listening-minutes
 total here, so the site does not invent one. See [Spotify top items](https://developer.spotify.com/documentation/web-api/reference/get-users-top-artists-and-tracks)
 and [recent history](https://developer.spotify.com/documentation/web-api/reference/get-recently-played).
+
+The page presents the top five artists as portrait rows, with the first artist
+featured at a larger size, and the top nine tracks as a compact 3×3 cover-art
+mosaic. Recently played uses a matching single row of three covers. These
+sections are capped at 420px wide on desktop and 300px on phones.
+The period controls update both rankings together. Artist portraits and album
+cover URLs come from the existing Spotify API responses and load directly from
+Spotify's public image CDN; no artwork files or additional API scopes are needed.
+Older snapshots without images, unavailable images, and failed image loads use
+initials or a music-note placeholder while keeping names and links readable.
 
 Steam shows level, games owned/played, total recorded library hours, past-two-week
 hours, recently played games, and the ten most-played games. Private or unavailable

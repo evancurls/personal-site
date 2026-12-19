@@ -48,10 +48,19 @@ Daylight review caught a cliff obscuring the exit; the final excavated approach
 was reviewed with the train entering the tunnel. The full rendering and reference
 research is documented in `SCENE.md`.
 
+The music page uses five portrait rows with a larger first artist and a 3×3
+track-cover mosaic, plus a single row of three recently played covers. Artist
+portraits and spacing are compact, and the music blocks are limited to 420px on
+desktop and 300px on phones. Real artwork loaded for all three periods during browser
+review. The period controls updated both rankings; layouts at 318px, 361px, and
+1440px retained three grid columns without horizontal overflow. Schema/render
+checks cover older snapshots without images, invalid artwork values, safe CDN
+URLs, and the five-artist/nine-track display limits.
+
 The Spotify/Steam update adds two pages and replaces the Blog/Blogroll navigation
 and search entries. API tests use mocked responses; no real account was authorized
-or synced without credentials. The provided public profiles are linked. Seven API
-tests cover all Spotify periods, account matching, field projection, Steam totals
+or synced without credentials. The provided public profiles are linked. Eight API
+tests cover all Spotify periods, account matching, artwork selection, field projection, Steam totals
 and ordering, private versus empty data, malformed responses, rotated-token
 preservation, and sanitized errors.
 Rendered checks cover 18 page/template variants and both new snapshot schemas.

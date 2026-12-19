@@ -1,4 +1,110 @@
 {
-  "updatedAt": null,
-  "data": null
+  "updatedAt": "2026-12-19T05:00:57.013Z",
+  "data": {
+    "profile": {
+      "name": "curls",
+      "url": "https://steamcommunity.com/profiles/76561198190027659/"
+    },
+    "level": 57,
+    "libraryVisible": true,
+    "gamesOwned": 232,
+    "gamesPlayed": 188,
+    "totalMinutes": 563489,
+    "recentMinutes": 1224,
+    "mostPlayed": [
+      {
+        "id": "105600",
+        "name": "Terraria",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/105600/",
+        "minutes": 81281
+      },
+      {
+        "id": "230410",
+        "name": "Warframe",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/230410/",
+        "minutes": 79895
+      },
+      {
+        "id": "359550",
+        "name": "Tom Clancy's Rainbow Six Siege",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/359550/",
+        "minutes": 29275
+      },
+      {
+        "id": "431960",
+        "name": "Wallpaper Engine",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/431960/",
+        "minutes": 23971
+      },
+      {
+        "id": "413150",
+        "name": "Stardew Valley",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/413150/",
+        "minutes": 20166
+      },
+      {
+        "id": "1281930",
+        "name": "tModLoader",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/1281930/",
+        "minutes": 19644
+      },
+      {
+        "id": "1245620",
+        "name": "ELDEN RING",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/1245620/",
+        "minutes": 18147
+      },
+      {
+        "id": "367520",
+        "name": "Hollow Knight",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/367520/",
+        "minutes": 16694
+      },
+      {
+        "id": "632360",
+        "name": "Risk of Rain 2",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/632360/",
+        "minutes": 16375
+      },
+      {
+        "id": "787480",
+        "name": "Phoenix Wright: Ace Attorney Trilogy",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/787480/",
+        "minutes": 12694
+      }
+    ],
+    "recentGames": [
+      {
+        "id": "1030300",
+        "name": "Hollow Knight: Silksong",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/1030300/",
+        "minutes": 787
+      },
+      {
+        "id": "286160",
+        "name": "Tabletop Simulator",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/286160/",
+        "minutes": 387
+      },
+      {
+        "id": "367520",
+        "name": "Hollow Knight",
+        "detail": "",
+        "url": "https://store.steampowered.com/app/367520/",
+        "minutes": 50
+      }
+    ]
+  }
 }

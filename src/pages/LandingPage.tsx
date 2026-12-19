@@ -41,7 +41,7 @@ export default function LandingPage() {
           <a href="#/projects">Projects</a>
           <a href="#/experience">Resume</a>
           <a href="#/reading">Reading List</a>
-          <a href="#/interests">Interests</a>
+          {/* <a href="#/interests">Interests</a> */}
           {/* <a href="#/uses">Tools I use</a> */}
           {/* <a href="#/spotify">Spotify</a> */}
           {/* <a href="#/steam">Steam</a> */}

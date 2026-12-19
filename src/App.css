@@ -126,6 +126,30 @@ kbd { font: 11px/1.3 ui-monospace, monospace; border: 1px solid var(--color-rule
 .activity-caption, .activity-footnote, .snapshot-note { font-size: 11px; color: var(--color-muted); }
 .activity-caption { margin: 12px 0 0; }
 .activity-profile-link { font-size: 13px; margin: 10px 0 0; }
+.spotify-artists { max-width: 420px; padding: 0; margin: 0; list-style: none; }
+.spotify-artists > li { margin: 0; }
+.spotify-artists > li + li { border-top: 1px solid var(--color-rule); }
+.spotify-artist-row { display: grid; grid-template-columns: 20px 48px minmax(0, 1fr) 22px; align-items: center; gap: 12px; padding: 8px 0; color: var(--color-heading); text-decoration: none; }
+.spotify-artwork { display: block; position: relative; aspect-ratio: 1; background: var(--color-soft); overflow: hidden; }
+.spotify-artwork img { width: 100%; height: 100%; object-fit: cover; }
+.spotify-artwork-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: var(--color-muted); font-size: 1.8em; }
+.spotify-artist-rank { color: var(--color-muted); text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+.spotify-artist-name { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.spotify-artist-open { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--color-rule); border-radius: 50%; color: var(--color-muted); font: 13px/1 Georgia, serif; }
+.spotify-artists > li:first-child .spotify-artist-row { grid-template-columns: 20px 96px minmax(0, 1fr) 22px; padding: 0 0 12px; }
+.spotify-artists > li:first-child .spotify-artwork { border-left: 3px solid var(--color-link-hover); }
+.spotify-artists > li:first-child .spotify-artist-name { font-size: 18px; }
+.spotify-artists > li:first-child .spotify-artist-rank { color: var(--color-link-hover); font-size: 16px; }
+.spotify-artist-row:hover .spotify-artist-name, .spotify-artist-row:focus-visible .spotify-artist-name { color: var(--color-link-hover); }
+.spotify-artist-row:hover .spotify-artist-open { color: var(--color-link-hover); border-color: currentColor; }
+.spotify-mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; max-width: 420px; list-style: none; padding: 2px; margin: 0; border: 1px solid var(--color-rule); }
+.spotify-mosaic > li { min-width: 0; margin: 0; }
+.spotify-track-tile { position: relative; display: block; aspect-ratio: 1; color: #fff; text-decoration: none; }
+.spotify-track-tile > .spotify-artwork { width: 100%; height: 100%; }
+.spotify-track-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 22px 7px 7px; background: linear-gradient(transparent, rgb(0 0 0 / 85%)); color: #fff; text-align: center; line-height: 1.35; }
+.spotify-track-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 11px; }
+.spotify-track-artist { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; font-size: 10px; color: #e1ded8; }
+.spotify-track-tile:hover, .spotify-track-tile:focus-visible { outline: 2px solid var(--color-link-hover); outline-offset: -3px; z-index: 1; }
 .activity-footnote { margin-top: 12px; margin-bottom: 10px; }
 .snapshot-note { margin-top: 12px; margin-bottom: 12px; }
 @media (min-width: 769px) {
@@ -147,6 +171,14 @@ kbd { font: 11px/1.3 ui-monospace, monospace; border: 1px solid var(--color-rule
   .home-section { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
 @media (max-width: 540px) {
+  .spotify-artists, .spotify-mosaic { max-width: 300px; }
+  .spotify-artist-row { grid-template-columns: 18px 44px minmax(0, 1fr) 22px; gap: 10px; }
+  .spotify-artist-name { font-size: 13px; }
+  .spotify-artists > li:first-child .spotify-artist-row { grid-template-columns: 18px 72px minmax(0, 1fr) 22px; gap: 10px; }
+  .spotify-artists > li:first-child .spotify-artist-name { font-size: 16px; }
+  .spotify-track-caption { padding: 20px 5px 6px; }
+  .spotify-track-name { font-size: 10px; }
+  .spotify-track-artist { margin-top: 2px; font-size: 9px; }
   .activity-list li { gap: 8px; }
   .activity-rank { flex-basis: 17px; }
   .book-list li { gap: 10px; padding: 4px 0; }

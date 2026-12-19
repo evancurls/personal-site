@@ -12,9 +12,17 @@ function list(value, label) {
   return value
 }
 function number(value) { return Number.isFinite(value) && value >= 0 ? value : 0 }
+function spotifyArtwork(images) {
+  if (!Array.isArray(images)) return undefined
+  const candidates = images.filter((image) => {
+    try { const url = new URL(image.url); return url.protocol === 'https:' && url.hostname === 'i.scdn.co' && !url.port && !url.username && !url.password } catch { return false }
+  }).sort((a, b) => number(a.width) - number(b.width))
+  return (candidates.find((image) => number(image.width) >= 300) ?? candidates.at(-1))?.url
+}
 function spotifyItem(value) {
   if (!value?.id || !value.name) return null
-  return { id: String(value.id), name: String(value.name), detail: Array.isArray(value.artists) ? value.artists.map((a) => a.name).filter(Boolean).join(', ') : '', url: `https://open.spotify.com/${value.type === 'artist' ? 'artist' : 'track'}/${encodeURIComponent(value.id)}` }
+  const imageUrl = spotifyArtwork(value.type === 'artist' ? value.images : value.album?.images)
+  return { id: String(value.id), name: String(value.name), detail: Array.isArray(value.artists) ? value.artists.map((a) => a.name).filter(Boolean).join(', ') : '', url: `https://open.spotify.com/${value.type === 'artist' ? 'artist' : 'track'}/${encodeURIComponent(value.id)}`, ...(imageUrl ? { imageUrl } : {}) }
 }
 
 export async function fetchSpotifyStats({ clientId, clientSecret, refreshToken, expectedUserId, onRefreshToken }, fetcher = fetch) {

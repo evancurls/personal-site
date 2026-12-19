@@ -4,7 +4,7 @@ import { fetchSpotifyStats, fetchSteamStats, requestJson } from './stats-api.mjs
 
 const steamId = '76561198190027659'
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
-const track = { id: 'track-one', type: 'track', name: 'A song', artists: [{ name: 'An artist' }], privateMetadata: 'discard' }
+const track = { id: 'track-one', type: 'track', name: 'A song', artists: [{ name: 'An artist' }], album: { images: [{ width: 640, url: 'https://i.scdn.co/image/cover-large' }, { width: 64, url: 'https://i.scdn.co/image/cover-small' }, { width: 300, url: 'https://i.scdn.co/image/cover' }], privateMetadata: 'discard' }, privateMetadata: 'discard' }
 
 test('Spotify requests all three windows and projects only public fields', async () => {
   const requests = []
@@ -14,7 +14,7 @@ test('Spotify requests all three windows and projects only public fields', async
     assert.equal(options.headers.Authorization, 'Bearer private-access')
     const path = new URL(url).pathname
     if (path === '/v1/me') return json({ id: 'owner', display_name: 'A listener', email: 'private@example.com', country: 'private' })
-    if (path.endsWith('/artists')) return json({ items: [{ id: 'artist-one', name: 'An artist', type: 'artist' }] })
+    if (path.endsWith('/artists')) return json({ items: [{ id: 'artist-one', name: 'An artist', type: 'artist', images: [{ width: 640, url: 'https://i.scdn.co/image/artist-large' }, { width: 320, url: 'https://i.scdn.co/image/artist' }] }] })
     if (path.endsWith('/tracks')) return json({ items: [track] })
     return json({ items: [{ track, played_at: 'not published' }, { track: null }] })
   }
@@ -24,10 +24,25 @@ test('Spotify requests all three windows and projects only public fields', async
   assert.equal(new URLSearchParams(requests[0].options.body).get('grant_type'), 'refresh_token')
   assert.deepEqual(Object.keys(result.data.top), ['short_term', 'medium_term', 'long_term'])
   assert.equal(result.data.top.medium_term.tracks[0].detail, 'An artist')
+  assert.equal(result.data.top.short_term.artists[0].imageUrl, 'https://i.scdn.co/image/artist')
+  assert.equal(result.data.top.medium_term.tracks[0].imageUrl, 'https://i.scdn.co/image/cover')
+  assert.equal(result.data.recentTracks[0].imageUrl, 'https://i.scdn.co/image/cover')
   assert.equal(result.data.recentTracks.length, 1)
   assert.equal(result.refreshToken, 'rotated-refresh')
   const published = JSON.stringify(result.data)
   for (const forbidden of ['private-access', 'rotated-refresh', 'private@example.com', 'private-secret', 'privateMetadata', 'played_at']) assert(!published.includes(forbidden))
+})
+
+test('Spotify tolerates missing artwork and discards untrusted image URLs', async () => {
+  const fetcher = async (url) => {
+    if (url.includes('/api/token')) return json({ access_token: 'access' })
+    if (url.endsWith('/me')) return json({ id: 'owner' })
+    const images = [null, { url: 'http://i.scdn.co/image/insecure' }, { url: 'https://i.scdn.co.evil.example/image/unsafe' }, { url: 'https://secret@i.scdn.co/image/unsafe' }, { url: 'https://i.scdn.co:8443/image/unsafe' }]
+    return json({ items: url.includes('/artists') ? [{ id: 'missing', name: 'No image', type: 'artist' }, { id: 'untrusted', name: 'Untrusted image', type: 'artist', images }] : url.includes('/tracks') ? [{ ...track, album: { images: [{ width: 64, url: 'https://i.scdn.co/image/only-small' }] } }] : [] })
+  }
+  const result = await fetchSpotifyStats({}, fetcher)
+  assert(result.data.top.short_term.artists.every((artist) => !('imageUrl' in artist)))
+  assert.equal(result.data.top.short_term.tracks[0].imageUrl, 'https://i.scdn.co/image/only-small')
 })
 
 test('Spotify refuses to publish another account and incomplete rankings', async () => {
