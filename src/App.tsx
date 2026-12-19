@@ -60,11 +60,19 @@ export default function App() {
   else content = <><h1>Page not found</h1><p>That page hasn’t been written yet. <a href="#/">Head home →</a></p></>
 
   return (
-    <SceneExperience><div className={`site-shell ${path === '/' ? 'is-home' : ''}`}>
+    <SceneExperience>
+      <div className={`site-shell ${path === '/' ? 'is-home' : ''}`}>
       <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); main.current?.focus() }}>Skip to content</a>
       {path !== '/' && <Header path={activePath} />}
       <main id="main-content" ref={main} tabIndex={-1}>{content}</main>
-      <footer className="site-footer"><span>© {profile.name} {profile.copyrightStart}</span><div><a href="#/templates">Page templates</a><Search /></div></footer>
-    </div></SceneExperience>
+      <footer className="site-footer">
+        <span>© {profile.name} {profile.copyrightStart}</span>
+        <div>
+          {/* <a href="#/templates">Page templates</a> */}
+          <Search />
+        </div>
+      </footer>
+      </div>
+    </SceneExperience>
   )
 }

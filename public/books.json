@@ -23,5 +23,105 @@
         "bookName": "The Sword of Kaigen",
         "bookAuthor": "M. L. Wang",
         "yearReading": "2026"
+    },
+    {
+        "bookName": "The Way of Kings",
+        "bookAuthor": "Brandon Sanderson",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "Oathbringer",
+        "bookAuthor": "Brandon Sanderson",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "Rhythm of War",
+        "bookAuthor": "Brandon Sanderson",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "Wind and Truth",
+        "bookAuthor": "Brandon Sanderson",
+        "yearReading": "2026"
+    },
+    {
+        "bookName": "The Well of Ascension",
+        "bookAuthor": "Brandon Sanderson",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "The Hero of Ages",
+        "bookAuthor": "Brandon Sanderson",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "A Tale of Two Cities",
+        "bookAuthor": "Charles Dickens",
+        "yearReading": "2026"
+    },
+    {
+        "bookName": "The Quiet American",
+        "bookAuthor": "Graham Greene",
+        "yearReading": "2026"
+    },
+    {
+        "bookName": "No Longer Human",
+        "bookAuthor": "Osamu Dazai",
+        "yearReading": "2024"
+    },
+    {
+        "bookName": "Red Rising",
+        "bookAuthor": "Pierce Brown",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "Golden Son",
+        "bookAuthor": "Pierce Brown",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "Morning Star",
+        "bookAuthor": "Pierce Brown",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "The Girl Who Fell Beneath the Sea",
+        "bookAuthor": "Unknown",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "White Nights",
+        "bookAuthor": "Fyodor Dostoevsky",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "The Stranger",
+        "bookAuthor": "Albert Camus",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "The Temple of the Golden Pavilion",
+        "bookAuthor": "Yukio Mishima",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "The Plague",
+        "bookAuthor": "Albert Camus",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "Tress and the Emerald Sea",
+        "bookAuthor": "Brandon Sanderson",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "The Sunlit Man",
+        "bookAuthor": "Brandon Sanderson",
+        "yearReading": "2025"
+    },
+    {
+        "bookName": "Yumi and the Nightmare Painter",
+        "bookAuthor": "Brandon Sanderson",
+        "yearReading": "2026"
     }
 ]

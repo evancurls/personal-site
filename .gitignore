@@ -23,6 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
+.github
+
 .env
 .env.stats.example
 .env.example

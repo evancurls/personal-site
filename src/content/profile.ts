@@ -1,11 +1,10 @@
 /** Resume facts live here. Keep titles, dates, and bullets in sync with the PDF. */
 export const profile = {
   name: 'Evan Inrig',
-  tagline: 'Masters CS at USC.',
+  tagline: 'masters CS @USC',
   email: 'evaninrig@gmail.com',
   github: 'https://github.com/evancurls',
   linkedin: 'https://www.linkedin.com/in/evaninrig',
-  // Add a file under public/ and set this to './your-photo.jpg' when ready.
   photo: './profile.jpg',
   photoAlt: 'Portrait of Evan Inrig',
   resumeFile: './resume.pdf',
